@@ -1226,11 +1226,12 @@
   }
   .tabs {
     width: min(1080px, 100% - 72px);
-    margin: 0 auto;
-    padding: 20px 0 28px;
+    margin: 0 auto 28px;
+    padding: 20px 0 0;
     display: flex; flex-wrap: wrap; gap: 28px;
     justify-content: flex-start; align-items: center;
     position: relative;
+    border-bottom: 1px solid var(--line);
     transition: opacity var(--motion-med) ease;
   }
   .tabs-scroll { display: contents; }
@@ -1244,8 +1245,8 @@
     transition: color var(--motion-fast) ease;
   }
   .tab::after {
-    content: ''; position: absolute; left: 0; right: 0; bottom: 0;
-    height: 2px; background: var(--ink); border-radius: 2px;
+    content: ''; position: absolute; left: 0; right: 0; bottom: -1px;
+    height: 1px; background: var(--ink);
     transform: scaleX(0); transform-origin: left;
     transition: transform 0.2s cubic-bezier(0.22,1,0.36,1), opacity 0.15s;
     opacity: 0;
@@ -2551,7 +2552,7 @@
   .exp-outro-text {
     margin: 0;
     font-family: var(--serif);
-    font-weight: 600;
+    font-weight: 400;
     font-size: clamp(26px, 3.2vw, 40px);
     line-height: 1.1;
     text-wrap: balance;
@@ -2637,7 +2638,7 @@
   }
   .exp-intro-panel h3 {
     font-family: var(--serif);
-    font-weight: 600;
+    font-weight: 400;
     font-size: 54px;
     line-height: 0.98;
     letter-spacing: 0;
@@ -3470,7 +3471,7 @@
   }
   .ab-intro-panel h3 {
     font-family: var(--serif);
-    font-weight: 600;
+    font-weight: 400;
     font-size: clamp(32px, 4vw, 54px);
     line-height: 0.98;
     max-width: 8ch;
@@ -6192,7 +6193,7 @@
     .banner .avatar:has(.em-btn:focus-visible) { width: 240px; }
     .banner h1 { font-size: 22px; margin-bottom: 8px; }
     .banner .bio { max-width: 292px; font-size: 13px; line-height: 1.55; }
-    .tabs { width: min(292px, 100% - 36px); padding: 14px 0 16px; }
+    .tabs { width: min(292px, 100% - 36px); padding: 14px 0 0; margin-bottom: 16px; }
     .tab { padding: 12px 0; }
 .cs-two-col,
     .cs-artifact-grid,
@@ -6354,8 +6355,10 @@
   :root .sheet-body :is(.cs-gd-now-item h3, .cs-feature h3, .cs-product-principle h3) { font-size: var(--fs-base); }
   /* Tracking follows size: display headlines tightest, titles moderately
      tight, and small card headings nearly neutral for legibility. */
+  :root .sheet .cs-hero-title { letter-spacing: -0.04em; }
+  /* Page headlines match the banner name: Regular, so a lighter squeeze. */
   :root :is(.ab-intro-panel h3, .exp-intro-panel h3, .exp-outro-text,
-    .page-intro-copy h3, .sheet .cs-hero-title) { letter-spacing: -0.04em; }
+    .page-intro-copy h3) { font-weight: 400; letter-spacing: -0.03em; }
   :root :is(.banner h1, .pin h3, .climate-title, .pin .skills-intro, .exp-card h3, .ab-stack-title,
     .sheet-body .cs-question, .sheet-body :is(.cs-gd-project h3, .cs-iteration-copy h3, .cs-decision-block h3)) { letter-spacing: -0.03em; }
   :root .sheet-body :is(.cs-gd-now-item h3, .cs-feature h3, .cs-product-principle h3, .cs-fig-title) { letter-spacing: -0.01em; }
@@ -6364,11 +6367,11 @@
      Regular, the calm about-you voice; project, About and Experience card
      titles stay Bold. Regular wants a little less squeeze than Bold. */
   :root :is(.pin .skills-intro, .pin .social-intro) { font-weight: 400; letter-spacing: -0.035em; }
-  /* The name is Bold at the card-title size rather than Regular at 36:
-     weight carries it, so it doesn't need the extra size. Negative
-     tracking narrows the word space too, so "Zainab Ahsan" began to read
-     as one word; 0.08em gives it back (0.04 was invisible, 0.12 split it). */
-  :root .banner h1 { font-weight: 700; word-spacing: 0.08em; }
+  /* The name is Regular at the card-title size, the same voice as the
+     lines under it, so size alone sets it apart. Bold read heavy and
+     crowded at -0.03em; Regular takes a lighter -0.02em and needs no
+     extra word spacing. */
+  :root .banner h1 { font-weight: 400; letter-spacing: -0.02em; }
   @media (min-width: 801px) {
     /* LG */
     :root .sheet-body :is(.cs-gd-project h3, .cs-iteration-copy h3, .cs-decision-block h3) { font-size: var(--fs-lg); line-height: 1.35; }
