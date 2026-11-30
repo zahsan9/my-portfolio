@@ -117,7 +117,7 @@ The "In the overlap" feed card's pills (`.skill-cloud .skill-pill`) rest at thei
 
 ## Design tokens (CSS custom properties)
 
-**Page chrome (theme-dependent — flips between `:root` and `[data-theme="dark"]`):** `--paper`, `--paper-2`, `--ink`, `--ink-mid`, `--ink-soft`, `--ink-low`, `--line`, `--control-soft`, `--control-muted`, `--accent-soft`, `--sub-color`
+**Page chrome (theme-dependent — flips between `:root` and `[data-theme="dark"]`):** `--paper`, `--paper-2`, `--ink`, `--ink-mid`, `--ink-soft`, `--ink-low`, `--line`, `--rule` (oklch 0.33 in dark: the page's structural lines, meaning the filter rule, the About divider, the Experience timeline and its scroll-cue line, all 1px; keep any new structural line on it; `--line` stays for borders and the small `|` text dividers), `--control-soft`, `--control-muted`, `--accent-soft`, `--sub-color`
 
 **Feed card palette (theme-independent — defined once in `:root`, never overridden):** `--c-clay`, `--c-blue`, `--c-cream`, `--c-yellow`, `--c-sage`, `--c-plum`, `--c-sand`, `--c-charcoal`, `--c-noir`, `--c-noir-2`, `--accent`. `--c-plum` is a muted lavender (`oklch(0.71 0.06 305)`), lighter and softer than the old saturated plum but darkened back toward `--c-sage`/`--c-clay`'s lightness so it doesn't read as washed out next to them — don't push it lighter than ~0.72 or more saturated than ~0.07 chroma. `--c-clay` doubles as the "coral" tone (used by the Daily type & motion card and the About page's Design skill pill) — there is no separate `--c-coral` token, don't add one.
 
