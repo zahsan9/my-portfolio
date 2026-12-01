@@ -2856,6 +2856,28 @@
   #site-cursor.is-morphing {
     transition: opacity 120ms var(--ease-out), background 180ms var(--ease-out), color 320ms var(--ease-soft);
   }
+  /* Over a company name in the bio, the dot morphs into that company's mark
+     in its own colour: GoDaddy's turquoise (the case study's --gd-accent)
+     and Tesla red. The mark is a mask on ::before so one SVG serves any
+     colour; the dot's fill fades out underneath while the mark scales up.
+     Overflow opens up so the round clip doesn't nick the mark's corners.
+     data-logo stays set after leaving, so the mark keeps its shape while it
+     fades back down into the dot. */
+  #site-cursor::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--cursor-logo-c, transparent);
+    -webkit-mask: var(--cursor-logo) center / contain no-repeat;
+    mask: var(--cursor-logo) center / contain no-repeat;
+    opacity: 0;
+    scale: 0.4;
+    transition: opacity 200ms var(--ease-out), scale 420ms var(--ease-soft);
+  }
+  #site-cursor[data-logo="godaddy"] { --cursor-logo: url("assets/images/godaddy-icon.svg"); --cursor-logo-c: oklch(0.80 0.13 196); }
+  #site-cursor[data-logo="tesla"]   { --cursor-logo: url("assets/images/tesla-icon-black.svg"); --cursor-logo-c: oklch(0.60 0.22 27); }
+  #site-cursor.is-logo { min-width: 30px; max-width: 30px; height: 30px; background: transparent; overflow: visible; }
+  #site-cursor.is-logo::before { opacity: 1; scale: 1; }
   @media (pointer: coarse) { #site-cursor { display: none; } }
   .exp-card.art-charcoal { color: oklch(0.94 0.005 80); }
 
@@ -6337,8 +6359,7 @@
     --fs-base: 16px; --fs-md: 15px; --fs-sm: 13px; --fs-xs: 11px;
   }
   /* XS */
-  :root :is(.banner .meta, .pin .pin-meta, .godaddy-caption, .brew-caption, .dream-caption, .habitat-caption, .climate-caption,
-    .exp-card .yr, .exp-card .place, .cs-hero-meta dt, .ab-stack-item-label, .ab-card-eyebrow, .sheet-meta) { font-size: var(--fs-xs); }
+  :root :is(.banner .meta, .exp-card .yr, .exp-card .place, .cs-hero-meta dt, .ab-stack-item-label, .ab-card-eyebrow, .sheet-meta) { font-size: var(--fs-xs); }
   /* Older case-study modules used scattered 8–10px sizes for metadata.
      Bring label-like roles onto the same 11px floor without changing prose. */
   :root .sheet[data-page] :is(.eyebrow, .cs-iteration-eyebrow, .cs-caption, .cs-badge,
@@ -6347,11 +6368,19 @@
     .cs-stat-l, .cs-ci-bot, .cs-copy th, .cs-product-principle > span) {
     font-size: var(--fs-xs);
   }
-  :root :is(.climate-caption, .ab-focus-cred, .rail-index-wip, .pg-eyebrow, .ab-stack-detail,
-    .cs-hero-meta dt, .pin .pin-meta, .pin .pill) { font-size: var(--fs-xs); }
+  :root :is(.ab-focus-cred, .rail-index-wip, .pg-eyebrow, .ab-stack-detail,
+    .cs-hero-meta dt, .pin .pill) { font-size: var(--fs-xs); }
   /* SM */
   :root :is(.exp-card li, .exp-reveal-text, .cs-hero-meta dd) { font-size: var(--fs-sm); }
   :root .exp-card h3 span { font-size: var(--fs-sm); }
+  /* The line under a feed card's title is the same step as the role line
+     under an Experience card's title, so the two kinds of card read alike. */
+  :root .feed .pin :is(.pin-meta, .godaddy-caption, .brew-caption, .dream-caption, .habitat-caption,
+    .climate-caption, .studio-caption, .crow-caption) { font-size: var(--fs-xs); }
+  @media (min-width: 801px) {
+    :root .feed .pin :is(.pin-meta, .godaddy-caption, .brew-caption, .dream-caption, .habitat-caption,
+      .climate-caption, .studio-caption, .crow-caption) { font-size: var(--fs-sm); }
+  }
   /* MD: compact-card text and figure titles in case studies */
   :root .sheet-body :is(.cs-gd-now-item p, .cs-feature p, .cs-product-principle p, .cs-decision-block p, .cs-gd-contact p) { font-size: var(--fs-md); line-height: 1.55; }
   :root .sheet-body .cs-fig-title { font-size: var(--fs-md); }
@@ -6390,9 +6419,10 @@
     /* 4XL */
     :root :is(.ab-intro-panel h3, .exp-intro-panel h3, .exp-outro-text) { font-size: var(--fs-4xl); line-height: 1.05; }
   }
-  /* Experience uses a 28px title on a 380px desktop card. */
+  /* Feed titles reach the Experience card title size (28px) at a full-width
+     desktop card (~335px) and ease down on narrower windows. */
   :root .feed .pin :is(h3, .climate-title, .art-book .title) {
-    font-size: clamp(1.375rem, 7.37cqi, 1.875rem);
+    font-size: clamp(1.375rem, 8.4cqi, 1.75rem);
     line-height: 1.1;
   }
   .feed .pin .art h3.skills-intro,
@@ -6543,7 +6573,7 @@
           <img class="avatar-photo" src="assets/images/profile.jpg" alt="Portrait of Zainab Ahsan" />
         </div>
         <h1 id="nameTitle">Zainab <em>Ahsan</em></h1>
-        <p class="bio"><span class="bio-role">Incoming Intern <span class="bio-company">@Tesla</span><span class="bio-divider" aria-hidden="true">|</span>Analytics Intern <span class="bio-company">@GoDaddy</span></span><span class="bio-school">CS @ UW &rsquo;28</span><br>I design and build products through code, data, and design.</p>
+        <p class="bio"><span class="bio-role">Incoming Intern <span class="bio-company" data-cursor-logo="tesla">@Tesla</span><span class="bio-divider" aria-hidden="true">|</span>Analytics Intern <span class="bio-company" data-cursor-logo="godaddy">@GoDaddy</span></span><span class="bio-school">CS @ UW &rsquo;28</span><br>I design and build products through code, data, and design.</p>
         <div class="meta">Seattle, WA<span class="meta-sep" aria-hidden="true">|</span>CS @ UW &rsquo;28</div>
       </div>
 
@@ -10910,6 +10940,15 @@ function setRoute(name, { history: historyMode = 'push' } = {}) {
         if (hoverCard === el) hoverCard = null;
         if (!toastOn) closeAfterHover();
       });
+    });
+
+    // Company names in the bio: the dot becomes the company's mark.
+    document.querySelectorAll('[data-cursor-logo]').forEach(el => {
+      el.addEventListener('mouseenter', () => {
+        cursor.dataset.logo = el.dataset.cursorLogo;
+        cursor.classList.add('is-logo');
+      });
+      el.addEventListener('mouseleave', () => cursor.classList.remove('is-logo'));
     });
 
     // Hover grow on interactive elements. Within the Overlap widget, only
