@@ -1676,8 +1676,9 @@
     /* Same 24px inset as .pin .art's own padding, so this lines up with the
        card's real edge rather than just trailing the WIP label's line box. */
     position: absolute; top: 30px; right: 30px;
-    /* Same width as the Tesla card's mark, so the two logo cards match. */
-    width: 52px; height: auto; display: block;
+    /* A touch larger than the Tesla card's 40px mark, which reads smaller
+       for its weight. */
+    width: 46px; height: auto; display: block;
     opacity: 0.95;
   }
   /* The feed's gray card, with the case study's teal carried by the mark,
@@ -1696,7 +1697,7 @@
 
   /* Tesla pin: same two-element layout as GoDaddy (mark top right, name
      bottom left), on the cream its Experience card uses. */
-  .art-tesla .tesla-illustration { position: absolute; top: 30px; right: 30px; width: 52px; height: auto; display: block; }
+  .art-tesla .tesla-illustration { position: absolute; top: 30px; right: 30px; width: 40px; height: auto; display: block; }
   .art-tesla h3 { font-size: clamp(24px, 2.1vw, 30px); }
   .art-tesla .tesla-mark { margin-top: auto; width: 100%; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
   .art-tesla .tesla-caption {
