@@ -1467,7 +1467,7 @@
     opacity: 0.16; mix-blend-mode: multiply;
   }
 
-  /* WIIRED: a folder, with its tab rising on the right. The outline is
+  /* WIIRED: a folder, with its tab rising on the left. The outline is
      a clip-path path() drawn in px by sizeFolderTabs(), so the corner
      radii and the tab's slope stay true at any card size. The lower
      shoulder is --folder-tab tall; the content clears it. */
@@ -1488,7 +1488,7 @@
   .pin.frame-folder .folder-sheet {
     --sheet-spring: linear(0, 0.009, 0.035 2.1%, 0.141 4.4%, 0.723 12.9%, 0.938 16.7%, 1.017 19.4%, 1.067, 1.099 24.3%, 1.108 26%, 1.104 27.9%, 1.075 32.7%, 1.007 41.7%, 0.987 46.8%, 0.991 57.8%, 1.002 72.8%, 1);
     display: block; position: absolute; z-index: 0;
-    top: calc(var(--folder-tab) + 26px); left: 16px; right: 26px; height: 50%;
+    top: calc(var(--folder-tab) + 26px); left: 26px; right: 16px; height: 50%;
     border-radius: 3px;
     background:
       url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='110' viewBox='0 0 300 110' preserveAspectRatio='xMinYMin meet'><g fill='none' stroke='%23574a42' stroke-opacity='0.38' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'><path d='M2 8 q4.9 -1.8 9.8 0.2 q3.7 3.0 7.3 -0.2 q3.6 -2.9 7.2 -0.6 q5.4 1.5 10.9 -0.5 q5.4 -3.9 10.8 -0.5 q4.4 3.3 8.8 0.5 q6.2 -2.5 12.3 0.6 q3.5 4.0 7.1 -0.3 q4.0 -1.7 8.0 -0.2 q7.3 1.9 14.7 0.1 q6.5 -2.5 12.9 0.1'/><path d='M2 26 q3.0 -1.0 5.9 -0.4 q5.5 1.8 10.9 -0.2 q5.1 -1.9 10.1 -0.2 q5.9 2.4 11.8 -0.3 q5.0 -2.0 10.1 0.5 q5.7 1.5 11.3 0.6 q3.2 -1.8 6.4 0.3 q3.3 2.0 6.6 -0.6 q5.4 -2.6 10.8 0.1 q6.2 1.6 12.5 0.2 q5.1 -2.2 10.2 -0.1 q6.1 3.0 12.2 -0.0 q5.4 -1.0 10.8 0.2 q5.3 3.1 10.6 0.4 q3.9 -1.7 7.7 0.2 q2.8 1.9 5.6 -0.4 q3.2 -1.0 6.3 0.3 q3.2 1.4 6.4 -0.1 q6.2 -1.1 12.5 -0.1 q4.9 2.8 9.9 0.4 q6.2 -1.5 12.4 -0.1 q4.2 2.8 8.3 0.5 q3.3 -1.3 6.6 -0.3 q3.6 1.9 7.3 0.1 q3.8 -0.9 7.5 -0.1 q4.2 2.1 8.4 0.5 q5.5 -2.0 11.0 0.1 q5.4 1.0 10.9 0.5 q5.9 -2.8 11.7 0.4 q4.3 1.8 8.6 -0.5'/><path d='M2 40 q5.3 -1.0 10.5 -0.5 q3.5 1.2 7.1 -0.2 q2.9 -0.9 5.8 -0.4 q3.1 1.7 6.2 -0.6 q6.2 -2.2 12.5 -0.4 q3.7 1.6 7.4 -0.2 q3.2 -2.7 6.4 0.6 q4.6 1.9 9.2 -0.5 q3.1 -1.6 6.2 -0.3 q6.1 1.2 12.1 -0.6 q6.6 -2.0 13.1 -0.4 q4.9 0.9 9.8 0.0 q6.7 -2.8 13.3 0.2 q3.8 1.7 7.5 -0.4 q5.8 -2.1 11.7 0.3 q4.0 1.4 8.1 0.4 q6.7 -2.8 13.4 0.4 q6.0 2.5 12.0 -0.3 q4.8 -1.7 9.6 -0.6 q2.8 1.5 5.6 -0.3 q5.5 -3.0 11.0 -0.1 q6.5 3.1 13.0 0.5 q4.2 -1.4 8.4 -0.3 q3.5 1.3 7.0 0.1 q6.3 -2.7 12.7 -0.0'/><path d='M2 54 q5.3 -2.6 10.7 -0.5 q5.4 2.9 10.8 0.3 q5.7 -1.9 11.5 -0.4 q5.9 1.6 11.8 0.4 q6.6 -1.8 13.3 -0.1 q6.5 2.5 13.1 -0.4 q3.2 -1.2 6.4 0.5 q6.0 1.2 11.9 0.4 q6.7 -2.3 13.3 -0.2 q4.9 1.2 9.8 -0.6 q6.6 -2.3 13.3 0.0 q6.5 1.8 13.0 0.4 q6.0 -1.3 12.1 -0.3 q3.9 1.4 7.8 0.1 q3.8 -1.8 7.5 -0.4 q6.4 1.7 12.8 -0.1 q5.1 -2.9 10.1 -0.1 q6.4 2.0 12.8 0.0 q4.8 -0.9 9.6 -0.1 q3.4 0.9 6.9 0.4 q3.4 -1.9 6.8 0.3 q5.0 1.6 9.9 0.0 q4.9 -2.6 9.9 -0.5 q5.0 1.4 9.9 -0.3 q5.8 -2.0 11.7 0.1 q5.8 2.9 11.6 -0.1 q5.2 -2.0 10.4 0.0'/><path d='M2 68 q5.5 -1.9 11.0 0.0 q4.6 3.0 9.3 0.2 q6.2 -3.0 12.5 -0.3 q5.0 3.0 9.9 0.4 q3.3 -1.1 6.5 -0.1 q3.0 1.4 6.0 -0.5 q5.4 -2.6 10.8 0.5 q3.3 2.5 6.7 0.2 q3.3 -2.8 6.6 0.6 q3.6 3.0 7.2 -0.1 q4.7 -3.1 9.3 0.4 q3.4 1.8 6.7 0.0 q4.1 -1.3 8.1 -0.2 q5.6 0.9 11.2 0.1 q4.5 -0.9 9.0 -0.2 q5.2 2.0 10.5 -0.5 q6.7 -2.6 13.4 0.6 q3.1 1.5 6.2 -0.6 q5.9 -1.5 11.7 -0.4 q4.4 2.9 8.8 0.4 q3.7 -1.2 7.5 0.5'/><path d='M2 82 q5.0 -2.4 10.0 -0.5 q2.9 2.4 5.9 -0.1 q3.0 -2.9 6.0 0.2 q5.9 1.1 11.9 0.4 q3.0 -2.8 5.9 -0.1 q4.1 2.1 8.1 0.5 q3.8 -1.2 7.6 0.0 q3.7 1.1 7.3 -0.4 q2.9 -1.3 5.8 -0.2 q3.9 2.6 7.9 -0.3 q4.7 -1.3 9.5 -0.2 q2.8 1.4 5.5 -0.6 q5.7 -2.1 11.3 -0.4 q4.6 2.9 9.2 -0.5 q6.0 -1.8 12.0 -0.0 q6.1 1.7 12.2 0.0 q5.5 -3.0 11.0 -0.2 q6.1 2.4 12.1 0.2 q4.3 -1.6 8.7 -0.5 q3.2 1.0 6.5 0.3 q3.7 -1.2 7.5 -0.5 q6.1 2.8 12.2 0.2 q3.8 -1.4 7.7 -0.2 q4.6 1.2 9.1 -0.1 q3.8 -3.0 7.5 0.6 q4.9 1.4 9.8 0.6 q4.0 -1.7 7.9 -0.6 q4.2 1.9 8.5 0.0 q3.5 -2.0 7.0 -0.6 q3.8 1.1 7.5 -0.1'/><path d='M2 96 q2.9 -0.9 5.7 -0.2 q3.6 2.2 7.3 0.0 q5.7 -2.3 11.5 0.3 q6.3 1.7 12.5 -0.2 q6.7 -1.2 13.4 0.3 q5.3 1.0 10.6 0.4 q6.3 -2.3 12.6 0.3 q6.0 1.2 12.0 0.0 q4.7 -2.7 9.5 0.4 q6.0 2.2 12.1 0.5 q5.5 -2.4 10.9 -0.3 q2.8 1.2 5.7 -0.2 q3.1 -2.7 6.2 0.1 q5.2 2.3 10.5 0.2'/></g></svg>") 16px 12px / calc(100% - 32px) auto no-repeat,
@@ -1497,7 +1497,7 @@
     transition: translate 800ms var(--sheet-spring);
   }
   .pin.frame-folder .folder-sheet-back {
-    top: calc(var(--folder-tab) + 16px); left: 30px; right: 14px;
+    top: calc(var(--folder-tab) + 16px); left: 14px; right: 30px;
     background: oklch(0.92 0.02 80);
     transition-delay: 40ms;
   }
@@ -11844,7 +11844,7 @@ function setRoute(name, { history: historyMode = 'push' } = {}) {
 
   // ── Feed entrance, scroll reveal, scroll give ──
   // Folder cards: draw the folder outline (rounded body, tab on the
-  // right with a soft sloped shoulder) as a px path sized to the card.
+  // left with a soft sloped shoulder) as a px path sized to the card.
   (function sizeFolderTabs() {
     const folders = document.querySelectorAll('.pin.frame-folder .art');
     if (!folders.length) return;
@@ -11854,7 +11854,10 @@ function setRoute(name, { history: historyMode = 'push' } = {}) {
       if (!w || !h) return;
       const x0 = Math.round(w * 0.44);       // where the shoulder starts rising
       const x1 = x0 + SLOPE;                  // where the tab's top begins
-      el.style.clipPath = `path("M0 ${TAB + R} A${R} ${R} 0 0 1 ${R} ${TAB} L${x0 - 8} ${TAB} C${x0 + 6} ${TAB} ${x0 + 12} ${TAB - 3} ${x0 + SLOPE / 2} ${TAB / 2} C${x1 - 12} 3 ${x1 - 6} 0 ${x1 + 8} 0 L${w - R} 0 A${R} ${R} 0 0 1 ${w} ${R} L${w} ${h - R} A${R} ${R} 0 0 1 ${w - R} ${h} L${R} ${h} A${R} ${R} 0 0 1 0 ${h - R} Z")`;
+      // Tab on the LEFT (the card moved to the left column): the right-tab
+      // outline mirrored, still drawn clockwise from the top-left corner.
+      const m = (x) => w - x;
+      el.style.clipPath = `path("M0 ${R} A${R} ${R} 0 0 1 ${R} 0 L${m(x1 + 8)} 0 C${m(x1 - 6)} 0 ${m(x1 - 12)} 3 ${m(x0 + SLOPE / 2)} ${TAB / 2} C${m(x0 + 12)} ${TAB - 3} ${m(x0 + 6)} ${TAB} ${m(x0 - 8)} ${TAB} L${w - R} ${TAB} A${R} ${R} 0 0 1 ${w} ${TAB + R} L${w} ${h - R} A${R} ${R} 0 0 1 ${w - R} ${h} L${R} ${h} A${R} ${R} 0 0 1 0 ${h - R} Z")`;
     };
     folders.forEach(draw);
     if ('ResizeObserver' in window) {
