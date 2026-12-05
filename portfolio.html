@@ -1682,8 +1682,9 @@
     opacity: 0.95;
   }
   /* The feed's gray card, with the case study's teal carried by the mark
-     and the name. (A teal card and a dark-teal card were tried.) */
-  .art-godaddy h3 { font-size: clamp(24px, 2.1vw, 30px); color: oklch(0.80 0.13 196); }
+     only; name and caption stay white. (A teal card, a dark-teal card and
+     teal text were tried.) */
+  .art-godaddy h3 { font-size: clamp(24px, 2.1vw, 30px); }
   .art-godaddy .godaddy-mark {
     margin-top: auto; margin-bottom: 0; width: 100%;
     display: flex; flex-direction: column; align-items: flex-start; gap: 10px;
@@ -1691,7 +1692,7 @@
   .art-godaddy .godaddy-caption {
     font-family: var(--mono); font-size: 9px; line-height: 1.5;
     text-transform: uppercase; letter-spacing: var(--tracking-label);
-    color: oklch(0.80 0.13 196); opacity: 0.72;
+    color: #fff; opacity: 0.7;
   }
 
   /* Tesla pin: same two-element layout as GoDaddy (mark top right, name
