@@ -131,7 +131,7 @@
     /* Case-study reading column. It also drives the sheet head's alignment
        and the rail-clearance inset below, so it has to be one number. */
     --cs-col: 1180px;
-    --toc-w: 168px;
+    --toc-w: 184px;   /* wide enough that the longest one-line labels stay one line in Bold */
     --toc-gap: 28px;   /* reading column → index */
     --toc-edge: 28px;  /* index → panel's right edge */
     --panel-w: 68vw;
@@ -266,10 +266,29 @@
   /* Experience has no sign-off: its closing screen ends on the Back to top
      pill instead (.exp-back-top), positioned against this. */
   .exp-outro { position: relative; }
-  /* Back to top: the same quiet pill as Back to Work, with an up arrow.
+  /* Back to top: the same quiet pill as Back to Feed, with an up arrow.
      It closes the page in place of a sign-off. Phones: in flow under the
      email pill. Desktop: pinned to the foot of the snapped closing screen. */
-  .exp-back-top { margin-top: 84px; }
+  /* Back to top mirrors the Scroll cue that opens the page, run backwards:
+     the same short line with a pulse, now above the label and running up,
+     in the same mono uppercase. No pill. */
+  .exp-back-top {
+    display: inline-flex; flex-direction: column; align-items: center; gap: 10px;
+    margin-top: 84px; padding: 0; border: 0; background: none; cursor: pointer;
+    font-family: var(--mono); font-size: 11px; text-transform: uppercase;
+    letter-spacing: var(--tracking-label); color: var(--ink-mid);
+    transition: color var(--motion-fast) var(--ease-out);
+  }
+  .exp-back-top:is(:hover, :focus-visible) { color: var(--ink); }
+  .exp-back-top:focus-visible { outline: 2px solid var(--ink); outline-offset: 6px; border-radius: 4px; }
+  .exp-back-top .exp-scroll-cue-line.is-up::after { animation-name: exp-cue-rise; }
+  @keyframes exp-cue-rise {
+    from { transform: translateY(250%); }
+    to   { transform: translateY(-100%); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .exp-back-top .exp-scroll-cue-line.is-up::after { animation: none; }
+  }
   @media (min-width: 801px) {
     .exp-back-top { position: absolute; left: 50%; bottom: 32px; translate: -50% 0; margin: 0; }
   }
@@ -538,7 +557,7 @@
     color: var(--ink); overflow: hidden;
     transition: background var(--motion-fast) ease, color var(--motion-fast) ease;
   }
-  /* Hovering a pill that leads back to Work previews it on the rail.
+  /* Hovering a pill that leads back to Feed previews it on the rail.
      Back to top also wears .page-back but stays on the page, so it's out. */
   .app:has(.page-back:not(.exp-back-top):focus-visible)
     .rail-btn[data-route="feed"]:not(.active) {
@@ -657,7 +676,7 @@
   .rail-index::-webkit-scrollbar { display: none; }
   .app.sheet-open .rail-index {
     flex-grow: 1;
-    /* No top inset: the first study sits exactly where Work sits in the
+    /* No top inset: the first study sits exactly where Feed sits in the
        default rail, so the two states share one baseline. */
     padding-top: 0; padding-bottom: 12px;
     visibility: visible;
@@ -690,7 +709,7 @@
       opacity var(--motion-fast) ease;
   }
   /* Study rows are .rail-btn with the study's own icon in the icon slot: same
-     height, radius, padding, gap and label type as Work / Experience / About,
+     height, radius, padding, gap and label type as Feed / Experience / About,
      so the whole rail reads as one navigation. */
   /* Exactly a .rail-btn's box: same 48px height, radius, 13px left padding,
      10px icon gap and 10px rhythm between rows. Compact, that makes a row the
@@ -1662,7 +1681,9 @@
     width: 49px; height: auto; display: block;
     opacity: 0.95;
   }
-  .art-godaddy h3 { font-size: clamp(24px, 2.1vw, 30px); }
+  /* The feed's gray card, with the case study's teal carried by the mark
+     and the name. (A teal card and a dark-teal card were tried.) */
+  .art-godaddy h3 { font-size: clamp(24px, 2.1vw, 30px); color: oklch(0.80 0.13 196); }
   .art-godaddy .godaddy-mark {
     margin-top: auto; margin-bottom: 0; width: 100%;
     display: flex; flex-direction: column; align-items: flex-start; gap: 10px;
@@ -1670,7 +1691,17 @@
   .art-godaddy .godaddy-caption {
     font-family: var(--mono); font-size: 9px; line-height: 1.5;
     text-transform: uppercase; letter-spacing: var(--tracking-label);
-    color: #fff; opacity: 0.7;
+    color: oklch(0.80 0.13 196); opacity: 0.72;
+  }
+
+  /* Tesla pin: same two-element layout as GoDaddy (mark top right, name
+     bottom left), on the cream its Experience card uses. */
+  .art-tesla .tesla-illustration { position: absolute; top: 30px; right: 30px; width: 40px; height: auto; display: block; }
+  .art-tesla h3 { font-size: clamp(24px, 2.1vw, 30px); }
+  .art-tesla .tesla-mark { margin-top: auto; width: 100%; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+  .art-tesla .tesla-caption {
+    font-family: var(--mono); font-size: 9px; line-height: 1.5;
+    text-transform: uppercase; letter-spacing: var(--tracking-label); opacity: 0.7;
   }
 
   /* DreamCatcher pin */
@@ -1976,7 +2007,7 @@
     background: var(--control-soft);
     color: var(--ink);
   }
-  /* The sheet focuses its Back to Work as soon as a case study opens, so the
+  /* The sheet focuses its Back to Feed as soon as a case study opens, so the
      UA's blue ring would land on top of the study's own palette. Ink, at the
      pill's own scale, for every header pill. */
   .page-back:focus-visible {
@@ -2015,7 +2046,7 @@
      one hairline divider away from the icon row. */
   /* Optical spacing: the icons' glyphs (not their 48px bubbles) sit ~38px
      apart, so the divider sits 38px past the last glyph, and the Updated
-     tag / Back to Work arrow 38px past the divider. That reads as one
+     tag / Back to Feed arrow 38px past the divider. That reads as one
      even rhythm across the whole row. */
   .topbar-divider {
     color: var(--line);
@@ -2879,9 +2910,10 @@
     margin-right: calc(var(--toc-reserve, 0px) * -1);
     /* 16px against the 48px pill keeps the head exactly --chrome-size tall,
        so its rule lines up with the rail's own chrome. */
-    padding: 16px calc(var(--toc-reserve, 0px) + max(24px, calc((100% - var(--cs-col)) / 2 + 104px)))
-             16px calc(var(--sheet-inset-left, 0px) + max(24px, calc((100% - var(--cs-col)) / 2 + 104px)));
-    border-bottom: 1px solid var(--line);
+    padding: 16px calc(var(--toc-reserve, 0px) + max(var(--cs-gutter-min, 24px), calc((100% - var(--cs-col)) / 2 + var(--cs-gutter, 104px))))
+             16px calc(var(--sheet-inset-left, 0px) + max(var(--cs-gutter-min, 24px), calc((100% - var(--cs-col)) / 2 + var(--cs-gutter, 104px))));
+    /* No rule under the head: the study's own canvas separates it, as on
+       emmiwu.com. A line here read as app chrome over a reading page. */
     position: sticky; top: 0; background: var(--paper); z-index: 2;
     min-height: var(--chrome-size);
   }
@@ -2931,7 +2963,7 @@
   }
   .sheet-actions { display: flex; gap: 12px; align-items: center; }
   /* .sheet-close is .page-back and nothing more at rest (see Header pills):
-     the same transparent pill About and Experience use, so every Back to Work
+     the same transparent pill About and Experience use, so every Back to Feed
      on the site is one control. It carried a hairline for a while to separate
      it from a case study's repainted canvas — that read as a different
      button, which is worse than the separation was worth.
@@ -3004,10 +3036,10 @@
   }
   .cs-toc-link {
     display: block;
-    padding: 7px 0 7px 13px;
+    padding: 8px 0 8px 15px;
     margin-left: -1px;
     border-left: 2px solid transparent;
-    font-family: var(--mono); font-size: 11.5px; line-height: 1.35;
+    font-family: var(--mono); font-size: var(--fs-sm); line-height: 1.35;
     letter-spacing: var(--tracking-ui);
     /* --ink-mid, not --ink-low: on a case study's own canvas the low ink lands
        around 2.5:1, under the 4.5:1 floor for text. Current stays ink + bold
@@ -3017,6 +3049,13 @@
     transition: color var(--motion-fast) ease, border-color var(--motion-fast) ease;
   }
   .cs-toc-link:hover { color: var(--ink); }
+  .cs-toc-link { display: grid; }
+  .cs-toc-link > span,
+  .cs-toc-link::before { grid-area: 1 / 1; }
+  .cs-toc-link::before {
+    content: attr(data-label); font-weight: 700;
+    visibility: hidden; pointer-events: none; user-select: none;
+  }
   /* The section you're reading: bolder, full ink, and its own rule on the
      left, so position within the study is readable at a glance. */
   .cs-toc-link.is-current {
@@ -3353,9 +3392,13 @@
      from feeling like it is performing at you. */
   .sheet-body.reveal-on [data-reveal] {
     opacity: 0;
-    transform: translate3d(0, 12px, 0);
+    /* Experience's card entrance (exp-card-in): an 18px rise through a
+       light blur with a slight scale-up, so studies arrive the same way. */
+    transform: translate3d(0, 18px, 0) scale(0.985);
+    filter: blur(6px);
     transition: opacity var(--reveal-dur) var(--reveal-ease) var(--reveal-delay, 0ms),
-                transform var(--reveal-dur) var(--reveal-ease) var(--reveal-delay, 0ms);
+                transform var(--reveal-dur) var(--reveal-ease) var(--reveal-delay, 0ms),
+                filter var(--reveal-dur) var(--reveal-ease) var(--reveal-delay, 0ms);
     /* Promoted only while it still has work to do; dropped on arrival so a
        long study is not holding a layer per block. */
     will-change: opacity, transform;
@@ -3364,7 +3407,10 @@
   .sheet-body.reveal-on [data-reveal].is-revealed {
     opacity: 1;
     transform: none;
+    filter: none;
   }
+  /* No scroll give or section snapping in studies: both were tried
+     (2026-12-03) and read as janky on a reading page. Native scroll only. */
   /* The 104px side gutters are a desktop reading measure; on a narrow sheet
      they crush the case study into a sliver, so wind them back down. */
   @media (max-width: 1180px) { .sheet-body { padding: 48px 60px 72px; } }
@@ -4856,270 +4902,538 @@
   }
 
   /* ── GoDaddy ──────────────────────────────────────────────────────────
-     The one study whose artifacts cannot be shown. Rather than gray
-     placeholder boxes, the figures keep each artifact's *structure* and
-     drop its *values*: the dashboard has its real tile count and chart
-     form, the evaluation table its real columns and its real failure
-     classes, drawn as icons. Every label and number is a redaction bar that never
-     held data — blur would imply a recoverable image underneath, and there
-     is none. What stays visible is what the work produced; what is gone is
-     what belongs to GoDaddy.
+     Structure modeled on emmiwu.com/openai: a cover, a small title over a
+     four-column metadata row, then one quiet column where every section is
+     a small uppercase label, a one-line headline, one to three sentences,
+     and figures full width or two-up with a title + caption underneath.
+     Hairline rules divide the projects. No tinted boxes, no pills.
 
-     Deliberately the plainest study on the site: hero, overview, one
-     list of work, contact. No question section, no decision blocks, no impact
-     panel. When the artifacts can't carry the story, more scaffolding
-     around them reads as padding, not depth.
-
-     Charcoal carries over from the feed card; the accent is GoDaddy's
-     turquoise, spent only on the hero and the section labels so the
-     redaction gray stays dominant. */
+     Confidentiality: every figure is a reconstruction with fictional or
+     redacted values, and each caption says so. Never internal screenshots,
+     real metrics or internal architecture. Figures are static by request. */
   html[data-theme="dark"] .sheet[data-page="godaddy"] {
-    --paper-2: oklch(0.255 0 0);
     --ink: oklch(0.95 0 0);
-    --ink-mid: oklch(0.73 0 0);
-    --ink-low: oklch(0.58 0 0);
-    --line: oklch(1 0 0 / 0.12);
+    --ink-mid: oklch(0.79 0 0);
+    --ink-low: oklch(0.56 0 0);
+    --line: oklch(1 0 0 / 0.11);
     --gd-accent: oklch(0.80 0.13 196);
     --gd-deep: oklch(0.23 0.04 220);
-    --gd-surface: oklch(0.205 0 0);
-    --gd-panel: oklch(1 0 0 / 0.05);
+    --gd-surface: oklch(0.245 0 0);
     --gd-redact: oklch(1 0 0 / 0.15);
-    --gd-redact-soft: oklch(1 0 0 / 0.07);
-    --gd-bar: oklch(1 0 0 / 0.20);
-    --gd-fig-w: 460px;    /* every locked artifact renders at this width */
-    --gd-step: 112px;     /* between sections */
-    --gd-step-row: 72px;  /* between rows inside one section */
-    --gd-step-tight: 20px;/* label to the thing it labels */
+    --gd-redact-soft: oklch(1 0 0 / 0.08);
+    --gd-warn: oklch(0.76 0.13 35);
+    --gd-col: 1040px;
   }
 
-  .sheet[data-page="godaddy"] .cs-hero--godaddy {
-    padding: 38px 36px 34px; border-radius: 18px;
-    background: var(--gd-accent);
-    /* The shared meta row inks itself from currentColor, so the panel has to
-       declare its own text colour — without it the row inherited the generic
-       hero's near-white and sat light-on-light against the teal. */
-    color: var(--gd-deep);
+  /* ── Pill buttons: one hover ──
+     The Back to Feed / About controls and the case-study links (Figma,
+     Repo, Tableau) fill black on hover with their label and icon turning
+     white, on the system's own motion tokens; the door icon's arrow steps
+     out. Only the pinned case-study Back is white at rest (it floats over
+     content); the rest keep their own rest look. The Experience email pill
+     keeps the header's quiet style, and Back to top is a reversed Scroll
+     cue. (A liquid fill and an all-white rest state were tried and dropped.) */
+  :where(#topbarBack, #sheetClose, .cs-back .page-back, .cs-cta-btn) {
+    transition: background-color var(--motion-fast) var(--ease-out), color var(--motion-fast) var(--ease-out), box-shadow var(--motion-fast) var(--ease-out);
   }
-  .sheet[data-page="godaddy"] .cs-hero--godaddy .cs-hero-title {
-    margin-bottom: 0; font-family: var(--sans);
-    font-size: clamp(30px, 4.2vw, 46px); font-weight: 700; line-height: 1.06;
-    letter-spacing: -.025em; color: var(--gd-deep); max-width: 17ch; text-wrap: balance;
+  :where(#topbarBack, #sheetClose, .cs-back .page-back) svg path:last-child {
+    transition: transform var(--motion-fast) var(--ease-out);
   }
-  /* The generic rule paints an em blue, which fights the teal panel — here
-     the italic carries the emphasis on its own, in the hero's own ink. */
-  .sheet[data-page="godaddy"] .cs-hero--godaddy .cs-hero-title em {
-    font-style: italic; color: inherit;
+  :root :is(#topbarBack, #sheetClose, .cs-back .page-back, .cs-cta-btn):is(:hover, :focus-visible) {
+    background: oklch(0.14 0 0); color: oklch(0.98 0 0); box-shadow: 0 0 0 1px oklch(0.14 0 0); opacity: 1;
   }
-  /* Generous section rhythm. This study is short and mostly panels, so the
-     gaps are what separate one idea from the next — there are no long runs
-     of prose doing that work. A label sits closer to its own content than
-     the section does to whatever is above it, so it always reads as
-     belonging downward. */
-  .sheet[data-page="godaddy"] .cs-section { padding-top: var(--gd-step); }
-  /* The overview spans the column like everything else on the page. At body
-     size that would be a ~130-character measure, so it is set as a lead
-     instead: bigger type pulls the measure back to the low 80s while the
-     block still fills the row, which is what stops it reading as the one
-     section that failed to reach the edge. Centring it was tried first and
-     looked broken — the label stayed hard left while the text floated in. */
-  .sheet[data-page="godaddy"] .cs-copy { max-width: none; }
-  .sheet[data-page="godaddy"] .cs-copy p {
-    font-size: clamp(17px, 1.9vw, 23px);
-    line-height: 1.45;
-    letter-spacing: -.011em;
-    color: var(--ink);
-  }
-  .sheet[data-page="godaddy"] .cs-copy p { text-wrap: pretty; }
-  .sheet[data-page="godaddy"] .cs-label {
-    display: inline-block; margin-bottom: var(--gd-step-tight); padding: 5px 8px 6px;
-    border-radius: 4px; background: var(--gd-accent); color: var(--gd-deep);
-    font-family: var(--sans); font-size: 15px; font-weight: 700;
-    line-height: 1; letter-spacing: -.01em; text-transform: none;
+  :is(#topbarBack, #sheetClose, .cs-back .page-back):is(:hover, :focus-visible) svg path:last-child { transform: translateX(1.5px); }
+  @media (prefers-reduced-motion: reduce) {
+    :where(#topbarBack, #sheetClose, .cs-back .page-back, .cs-cta-btn),
+    :where(#topbarBack, #sheetClose, .cs-back .page-back) svg path:last-child { transition: none; }
   }
 
-  /* Project row — artifact left, words right, the way the reference lays
-     them out. The figure column is the narrower of the two: these are
-     redactions, not screenshots, so there is nothing in them to reward a
-     longer look. */
-  .sheet[data-page="godaddy"] .cs-gd-project {
-    display: grid; grid-template-columns: var(--gd-fig-w) 1fr; gap: 48px;
-    align-items: center;
+  /* ── Editorial shell, every case study ─────────────────────────────────
+     Built on GoDaddy first, then lifted to all studies at the user's
+     request (2026-12-03): one 1040px column, 32px gutters, no head (Back to
+     Feed pinned bottom right, aligned with the section index), and the
+     index held a fixed step from the column. */
+  /* One column, narrower than the shared measure. Set through --cs-col
+     (column + the body's two gutters) so the sheet head's meta and
+     Back control line up on the same edges as the text, not the wider
+     shared column. */
+  .sheet[data-page] {
+    --cs-gutter: 32px; --cs-gutter-min: 32px;
+    --cs-read: 1040px;
+    --cs-col: calc(var(--cs-read) + 2 * var(--cs-gutter));
   }
-  .sheet[data-page="godaddy"] .cs-gd-project + .cs-gd-project { margin-top: var(--gd-step-row); }
-  /* Figures alternate sides down the section. nth-of-type counts only the
-     divs, so the .cs-label span ahead of them does not shift the parity —
-     and a third project added later falls into the rhythm on its own. The
-     figure is always first in the DOM (it is the subject of the row); on
-     reversed rows `order` moves it visually without changing that, and the
-     media query below drops the override so every row stacks
-     figure-then-words once the grid collapses. */
-  .sheet[data-page="godaddy"] .cs-gd-project:nth-of-type(even) {
-    grid-template-columns: 1fr var(--gd-fig-w);
+  /* The shared 104px reading gutters left this study a narrow strip down
+     the middle of a wide panel. Its figures want the width, so the gutter
+     drops to 32px on desktop; the head follows through --cs-gutter. */
+  @media (min-width: 901px) {
+    .sheet[data-page] .sheet-body { padding-left: var(--cs-gutter); padding-right: var(--cs-gutter); }
   }
-  .sheet[data-page="godaddy"] .cs-gd-project:nth-of-type(even) > :first-child { order: 2; }
-  .sheet[data-page="godaddy"] .cs-gd-project h3 {
-    margin-bottom: 12px; font-family: var(--sans); font-size: 19px;
-    font-weight: 700; line-height: 1.2; letter-spacing: -.015em; color: var(--ink);
-  }
-  .sheet[data-page="godaddy"] .cs-gd-project p {
-    margin: 0; font-size: 14px; line-height: 1.62; color: var(--ink-mid); text-wrap: pretty;
-  }
-
-  /* Every artifact renders at one size regardless of how much redacted
-     content it holds — the three of them sit at different scroll positions
-     opposite different amounts of text, and matching their frames is what
-     stops the column from looking ragged. The body flexes; each kind fills
-     the space its own way (rows centred, chart stretched, lines centred). */
-  .sheet[data-page="godaddy"] .cs-gd-locked {
-    position: relative;
-    display: flex; flex-direction: column;
-    height: 310px;
-    border: 1px solid var(--line); border-radius: 12px;
-    background: var(--gd-surface); overflow: hidden;
-  }
-  .sheet[data-page="godaddy"] .cs-gd-bar { flex-shrink: 0; }
-  .sheet[data-page="godaddy"] .cs-gd-locked > div:not(.cs-gd-bar) {
-    flex: 1; min-height: 0;
-  }
-  /* Rows share the body rather than centring in it — centred, they left
-     dead bands above and below and the table stopped reading as a table. */
-  .sheet[data-page="godaddy"] .cs-gd-rows { display: flex; flex-direction: column; }
-  .sheet[data-page="godaddy"] .cs-gd-rows .cs-gd-row { flex: 1; }
-  .sheet[data-page="godaddy"] .cs-gd-bar {
-    display: flex; align-items: center; gap: 7px;
-    padding: 13px 16px; border-bottom: 1px solid var(--line);
-  }
-  .sheet[data-page="godaddy"] .cs-gd-dot {
-    width: 7px; height: 7px; border-radius: 50%; background: var(--gd-redact);
-  }
-  /* A lock centred over each locked visual, replacing the small CONFIDENTIAL
-     chip that used to sit in the window bar: two lock markers on one figure
-     was one too many, and a centred mark states the condition of the whole
-     artifact rather than annotating its corner.
-
-     The teal lock is the one piece of accent inside an artifact, and it works
-     because everything around it is genuinely neutral: the redaction tokens
-     are chroma 0, not a low-chroma blue. They used to carry hue 220 at
-     0.01–0.02, which tinted every bar, tile and border faintly teal and
-     made the whole diagram look washed rather than gray. */
-  .sheet[data-page="godaddy"] .cs-gd-seal {
-    position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
-    z-index: 2; display: grid; place-items: center;
-    width: 34px; height: 34px; border-radius: 8px;
-    /* No disc: the lock itself carries the accent. The backing is the
-       artifact's own surface colour, invisible except where it keeps the
-       redaction bars from running through the icon. */
-    background: var(--gd-surface); color: var(--gd-accent);
-  }
-  .sheet[data-page="godaddy"] .cs-gd-seal svg { width: 28px; height: 28px; }
-
-  /* Widths vary per instance through --w so a column of bars reads as text
-     of different lengths rather than a loading skeleton. */
-  .sheet[data-page="godaddy"] .cs-gd-rd {
-    display: block; height: 9px; border-radius: 3px;
-    background: var(--gd-redact); width: var(--w, 100%);
-  }
-  .sheet[data-page="godaddy"] .cs-gd-rd--sm { height: 6px; }
-  .sheet[data-page="godaddy"] .cs-gd-rd--lg { height: 14px; border-radius: 4px; }
-
-  .sheet[data-page="godaddy"] .cs-gd-row {
-    display: grid; grid-template-columns: 1fr 32px; gap: 14px;
-    align-items: center; padding: 13px 18px; border-bottom: 1px solid var(--line);
-  }
-  .sheet[data-page="godaddy"] .cs-gd-row:last-child { border-bottom: 0; }
-  /* Each row's classification is a small gray icon — check, fork,
-     magnifier, text lines for pass, routing, retrieval, generation. In colour
-     the column outshouted the artifact it annotates; in gray it stays a
-     caption on the redaction, and the shapes still tell the rows apart. */
-  .sheet[data-page="godaddy"] .cs-gd-chip {
-    display: grid; place-items: center; color: var(--ink-low);
-  }
-  .sheet[data-page="godaddy"] .cs-gd-chip svg { width: 16px; height: 16px; }
-
-  .sheet[data-page="godaddy"] .cs-gd-dash {
-    display: grid; grid-template-rows: auto 1fr; gap: 18px; padding: 20px;
-  }
-  .sheet[data-page="godaddy"] .cs-gd-kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
-  .sheet[data-page="godaddy"] .cs-gd-kpi {
-    display: grid; gap: 11px; padding: 15px 14px 17px;
-    border-radius: 9px; background: var(--gd-redact-soft);
-  }
-  .sheet[data-page="godaddy"] .cs-gd-chart {
-    display: flex; align-items: flex-end; gap: 8px; min-height: 0; padding: 0 2px;
-  }
-  .sheet[data-page="godaddy"] .cs-gd-chart i {
-    flex: 1; height: var(--h, 50%); border-radius: 3px 3px 0 0;
-    background: var(--gd-bar); opacity: .68;
-  }
-  .sheet[data-page="godaddy"] .cs-gd-chart i.is-hi { opacity: 1; }
-  /* Media Solutions and the experiment readouts open the list as a pair;
-     the eval framework follows as the one full row, with its artifact. */
-  .sheet[data-page="godaddy"] .cs-gd-now {
-    display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px;
-  }
-  .sheet[data-page="godaddy"] .cs-gd-now + .cs-gd-project { margin-top: var(--gd-step-row); }
-  .sheet[data-page="godaddy"] .cs-gd-now-item {
-    padding: 34px 26px 36px; border-radius: 14px; background: var(--gd-panel);
-  }
-  .sheet[data-page="godaddy"] .cs-gd-now-item h3 {
-    margin-bottom: 9px; font-family: var(--sans); font-size: 16px;
-    font-weight: 700; line-height: 1.2; letter-spacing: -.012em; color: var(--ink);
-  }
-  .sheet[data-page="godaddy"] .cs-gd-now-item p {
-    margin: 0; font-size: 13px; line-height: 1.58; color: var(--ink-mid); text-wrap: pretty;
-  }
-
-
-  /* Full width to match the project rows, and two columns so the panel is
-     filled rather than holding one paragraph against a third of empty box.
-     One column at this width would run to a ~130ch measure. */
-  .sheet[data-page="godaddy"] .cs-gd-contact {
-    display: grid; grid-template-columns: 1fr 1fr; gap: 34px;
-    padding: 30px 30px 32px; border-radius: 14px; background: var(--gd-panel);
-  }
-  .sheet[data-page="godaddy"] .cs-gd-contact p {
-    margin: 0; font-size: 14px; line-height: 1.62; color: var(--ink-mid);
-  }
-  .sheet[data-page="godaddy"] .cs-gd-contact b { color: var(--ink); font-weight: 600; }
-
   @media (max-width: 900px) {
-    .sheet[data-page="godaddy"] .cs-gd-project,
-    .sheet[data-page="godaddy"] .cs-gd-project:nth-of-type(even) {
-      grid-template-columns: 1fr; gap: 24px;
-    }
-    .sheet[data-page="godaddy"] .cs-gd-project:nth-of-type(even) > :first-child { order: 0; }
-    .sheet[data-page="godaddy"] .cs-gd-now,
-    .sheet[data-page="godaddy"] .cs-gd-contact { grid-template-columns: 1fr; }
-    .sheet[data-page="godaddy"] .cs-gd-contact { gap: 14px; }
+    .sheet[data-page] { --cs-gutter: 40px; --cs-gutter-min: 24px; }
   }
+
+  /* ── Editorial look, shared studies (climate, brew, Habitat) ──────────
+     GoDaddy's treatment on the other studies' own markup: the accent panel
+     shrinks to a cover holding only the title (bottom left) and the link
+     (top right); the meta row sits under it on the page; section labels
+     become mono accent tags; section questions are 24px Regular; figures
+     put their title and caption under the frame. Each study keeps its own
+     accent through --cs-tag and its cover colours. */
+  .sheet[data-page="climate"] { --cs-tag: var(--c-yellow); --cs-cover-bg: var(--c-yellow); --cs-cover-ink: var(--card-ink); }
+  .sheet[data-page="brew"] { --cs-tag: var(--brew-cream); --cs-cover-bg: var(--brew-cream); --cs-cover-ink: var(--brew-cream-ink); }
+  .sheet[data-page="habitat"] { --cs-tag: oklch(0.76 0.1 243); --cs-cover-bg: var(--habitat-accent); --cs-cover-ink: var(--habitat-accent-ink); }
+
+  :root .sheet .cs-hero:has(> .cs-cover) {
+    background: none; padding: 0; border-radius: 0; color: var(--ink); overflow: visible;
+  }
+  .sheet .cs-cover {
+    display: grid; grid-template-columns: 1fr auto; grid-template-rows: auto 1fr;
+    min-height: 280px; padding: 40px; margin-bottom: 40px; border-radius: 6px;
+    background: var(--cs-cover-bg); color: var(--cs-cover-ink);
+  }
+  .sheet .cs-cover-actions { grid-column: 2; grid-row: 1; display: flex; gap: 8px; margin: 0; }
+  :root .sheet .cs-cover .cs-hero-title {
+    grid-column: 1 / -1; grid-row: 2; align-self: end; margin: 0; max-width: 22ch;
+    font-family: var(--card-title); font-weight: 700; font-size: 32px;
+    line-height: 1.08; letter-spacing: -.05em; color: inherit; text-wrap: balance;
+  }
+  :root .sheet .cs-cover .cs-hero-title em { font-style: normal; color: inherit; }
+  :root .sheet .cs-cover .cs-hero-title img { display: block; margin: 0; }
+
+  :root .sheet .cs-hero:has(> .cs-cover) .cs-hero-meta {
+    grid-template-columns: repeat(4, 1fr); gap: 24px; margin: 0; padding: 0; border: 0;
+  }
+  :root .sheet .cs-hero:has(> .cs-cover) .cs-hero-meta dt {
+    margin-bottom: 8px; font-family: var(--sans); font-size: var(--fs-xs); font-weight: 400;
+    text-transform: uppercase; letter-spacing: var(--tracking-label); color: var(--cs-tag, var(--ink)); opacity: 1;
+  }
+  :root .sheet .cs-hero:has(> .cs-cover) .cs-hero-meta dd {
+    font-size: var(--fs-md); line-height: 1.45; color: var(--ink-mid);
+  }
+
+  /* Every section now carries a real heading, so the label is metadata
+     the index already shows: hidden visually, kept for buildSheetToc()
+     and screen readers. Tags only where they add something (GoDaddy's
+     team names). */
+  :root .sheet:has(.cs-cover) .cs-label {
+    position: absolute !important; width: 1px; height: 1px; margin: -1px; padding: 0;
+    overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+  }
+  :root .sheet:has(.cs-cover) .sheet-body .cs-copy.cs-overview p { font-size: var(--fs-md); line-height: 1.6; color: var(--ink-mid); }
+  /* Labels → tags, in the sheet head's meta voice. */
+  :root .sheet:has(.cs-cover) .cs-label {
+    display: block; margin: 0 0 12px; padding: 0; border: 0; border-radius: 0; background: none;
+    font-family: var(--mono); font-size: var(--fs-xs); font-weight: 400; line-height: 1.2;
+    text-transform: uppercase; letter-spacing: var(--tracking-label); color: var(--cs-tag, var(--ink-mid));
+  }
+
+  /* Section questions read like GoDaddy's headlines. */
+  :root .sheet:has(.cs-cover) .sheet-body .cs-question {
+    margin: 0 0 16px; font-size: 24px; font-weight: 400; line-height: 1.25;
+    letter-spacing: -.02em; color: var(--ink); text-wrap: balance;
+  }
+  .sheet:has(.cs-cover) .cs-section { padding-top: 88px; }
+
+  /* Figures keep their own order (title above): their captions live inside
+     the frame, so moving the title under it stranded it. Tried and reverted. */
+
+  /* ── Components, matched to GoDaddy's figure system ──
+     One surface (flat neutral, 6px radius, no shadow or border), Regular
+     titles at 16px, 14px body, 11px mono numbers and tags in the study's
+     accent, numbers at 28px Regular. No pills, no tinted panels. */
+  .sheet:has(.cs-cover) { --cs-surface: oklch(0.245 0 0); }
+  :root .sheet:has(.cs-cover) :is(.cs-hstat, .cs-feature, .cs-product-principle, .cs-impact-callout) {
+    background: var(--cs-surface); border: 0; border-radius: 6px; box-shadow: none;
+  }
+  :root .sheet:has(.cs-cover) .cs-decision-block,
+  :root .sheet:has(.cs-cover) .cs-decision-block:nth-child(even) {
+    background: none; border: 0; border-top: 1px solid var(--line); border-radius: 0; margin: 0; padding: 22px 0;
+  }
+  :root .sheet:has(.cs-cover) .sheet-body :is(.cs-feature, .cs-product-principle, .cs-decision-block) h3 {
+    font-size: var(--fs-base); font-weight: 400; letter-spacing: 0; color: var(--ink);
+  }
+  :root .sheet:has(.cs-cover) .sheet-body :is(.cs-feature, .cs-product-principle, .cs-decision-block) p {
+    font-size: 14px; line-height: 1.6;
+  }
+  :root .sheet:has(.cs-cover) .cs-product-principle span {
+    font-family: var(--mono); font-size: var(--fs-xs); font-weight: 400; color: var(--cs-tag);
+  }
+  :root .sheet:has(.cs-cover) .cs-hstat-n,
+  :root .sheet:has(.cs-cover) .cs-impact-n {
+    font-family: var(--sans); font-size: 28px; font-weight: 400; letter-spacing: -.03em; color: var(--cs-tag);
+  }
+  :root .sheet:has(.cs-cover) .cs-fig-index {
+    padding: 0; border-radius: 0; background: none; font-family: var(--mono); font-size: var(--fs-xs);
+    font-weight: 400; text-transform: uppercase; letter-spacing: var(--tracking-label); color: var(--cs-tag);
+  }
+  :root .sheet:has(.cs-cover) .sheet-body .cs-fig-title { font-size: var(--fs-base); font-weight: 400; color: var(--ink); }
+
+  /* Frames and tables on the same 6px corner as everything else. */
+  :root .sheet:has(.cs-cover) :is(.cs-preview-frame, .cs-preview-img, .cs-copy table) { border-radius: 6px; }
+  :root .sheet:has(.cs-cover) .cs-preview-img.has-image img { border-radius: 4px; }
+  :root .sheet:has(.cs-cover) .cs-table-tag { font-family: var(--mono); font-size: var(--fs-xs); font-weight: 400; text-transform: uppercase; letter-spacing: var(--tracking-label); color: var(--ink); background: none; border: 0; padding: 0; }
+
+  /* Climate's solid-yellow sections become ordinary sections: the accent
+     moves to tags and numbers, as on GoDaddy. Tokens reset to the page's. */
+  :root .sheet[data-page="climate"] .cs-section--yellow {
+    background: none; border-radius: 0; padding: 88px 0 0; margin: 0;
+    --ink: oklch(0.95 0 0); --ink-mid: oklch(0.79 0 0); --ink-low: oklch(0.56 0 0); --line: oklch(1 0 0 / 0.11);
+  }
+  :root .sheet[data-page="climate"] .cs-section--yellow .cs-label { color: var(--cs-tag); }
+  :root .sheet[data-page="climate"] .cs-section--yellow .cs-impact-callout { background: var(--cs-surface); padding: 28px; }
+  :root .sheet[data-page="climate"] .cs-section--yellow :is(.cs-impact-n, .cs-impact-line) { color: var(--cs-tag); }
+  :root .sheet[data-page="climate"] .cs-impact-list li { color: var(--ink-mid); }
+  :root .sheet[data-page="climate"] .cs-impact-list li::before { background: var(--cs-tag); }
+  :root .sheet[data-page="climate"] .cs-section--yellow .cs-learning::before { background: var(--cs-tag); }
+  :root .sheet[data-page="climate"] .cs-section--yellow :is(.cs-copy, .cs-learning) code { background: var(--cs-surface); color: var(--cs-tag); }
+
   @media (max-width: 640px) {
-    .sheet[data-page="godaddy"] .cs-section { padding-top: 72px; }
-    .sheet[data-page="godaddy"] .cs-hero--godaddy { padding: 28px 22px 26px; }
-    /* Keep the artifact's structure on phones: one strip of KPIs leaves
-       room for the chart, and the executive readout retains three peers. */
-    .sheet[data-page="godaddy"] .cs-gd-project { gap: 20px; }
-    .sheet[data-page="godaddy"] .cs-gd-locked {
-      width: 100%; min-width: 0;
-      height: auto; aspect-ratio: 4 / 3; min-height: 240px; max-height: 310px;
+    :root .sheet .cs-hero:has(> .cs-cover) .cs-hero-meta { grid-template-columns: 1fr 1fr; }
+    .sheet .cs-cover { min-height: 220px; padding: 28px; }
+    :root .sheet .cs-cover .cs-hero-title { font-size: 28px; }
+    .sheet:has(.cs-cover) .cs-section { padding-top: 64px; }
+  }
+
+  /* ── Head ── */
+  /* No category tag in the sheet head: the cover and the team tags already
+     say what this is. Hidden, not emptied, so Back to Feed keeps its place. */
+  .sheet[data-page] .sheet-meta { visibility: hidden; }
+  /* Back to Feed lives bottom right instead: the head is hidden and a copy
+     of the control sits as the body's last child with sticky bottom, so it
+     stays pinned to the panel's bottom-right corner the whole way down. */
+  .sheet[data-page]:not(:has(.sheet-mode-toggle:not([hidden]))) .sheet-head { display: none; }
+  /* brew and Habitat keep the head for their Product / SWE toggle; only
+     the duplicate Back control goes. */
+  .sheet[data-page] .sheet-head .sheet-actions { display: none; }
+  .sheet[data-page] .cs-back {
+    position: sticky; bottom: 24px; z-index: 3;
+    display: flex; justify-content: flex-end; margin-top: 64px; pointer-events: none;
+  }
+  /* Its resting spot at the end of the study is exactly where it sits when
+     stuck (24px off the bottom), so reaching the end doesn't lift it. The
+     body's own bottom padding used to park it 72px up, a visible jump. */
+  .sheet[data-page] .sheet-body:has(> .cs-back) { padding-bottom: 24px; }
+  /* The shared .page-back pill shape (48px, mono), filled white with dark
+     ink so it reads as the one control on the page, over any content. */
+  .sheet[data-page] .cs-back .page-back {
+    pointer-events: auto; background: oklch(0.97 0 0); color: oklch(0.2 0 0);
+  }
+  .sheet[data-page] .cs-back .page-back:focus-visible { outline-color: var(--ink); }
+  /* Where the section index shows, the pill moves out to the index's
+     column and lines up with its rule. The index is floated against the
+     sheet's content box, so the body (centred, max --cs-col) has to reach
+     past its own gutter and centring margin to get there; 100cqw is that
+     content box. */
+  @media (min-width: 1400px) {
+    .sheet[data-page] { container-type: inline-size; }
+    /* Keep the index a fixed step from the column. On a wide screen the
+       body hit its max width and sat centred in the leftover space, so the
+       index drifted 200px+ away against the panel edge. --cs-spare is that
+       leftover, split across both insets, so column + index move as one
+       centred group (zero at 1440, where there's nothing spare). */
+    .app.sheet-open .sheet[data-page] {
+      --cs-spare: max(0px, (100vw - var(--chrome-size)
+        - (var(--toc-gap) + var(--rail-open-w) - var(--chrome-size))
+        - (var(--toc-w) + var(--toc-gap) + var(--toc-edge))
+        - var(--cs-col)) / 2);
+      --sheet-inset-left: calc(var(--toc-gap) + var(--rail-open-w) - var(--chrome-size) + var(--cs-spare));
+      --toc-reserve: calc(var(--toc-w) + var(--toc-gap) + var(--toc-edge) + var(--cs-spare));
     }
-    .sheet[data-page="godaddy"] .cs-gd-bar { gap: 6px; padding: 10px 14px; }
-    .sheet[data-page="godaddy"] .cs-gd-dot { width: 5px; height: 5px; }
-    .sheet[data-page="godaddy"] .cs-gd-seal {
-      width: 30px; height: 30px;
+    /* The column gives up a little on its right so the index and the
+       Back control have room to breathe (≈90px from the text, was 60). */
+    .sheet[data-page] { --cs-toc-space: 64px; }
+    .sheet[data-page] .sheet-body { padding-right: var(--cs-toc-space); }
+    .sheet[data-page] .cs-back {
+      display: grid; grid-template-columns: 1fr var(--toc-w);
+      margin-right: calc(-1 * ((100cqw - min(var(--cs-col), 100cqw)) / 2 + var(--cs-toc-space) + var(--toc-gap) + var(--toc-w)));
     }
-    .sheet[data-page="godaddy"] .cs-gd-seal svg { width: 24px; height: 24px; }
-    .sheet[data-page="godaddy"] .cs-gd-row {
-      grid-template-columns: minmax(0, 1fr) 28px; gap: 12px; padding: 8px 14px;
-    }
-    .sheet[data-page="godaddy"] .cs-gd-dash { gap: 16px; padding: 16px; }
-    .sheet[data-page="godaddy"] .cs-gd-kpis { gap: 6px; }
-    .sheet[data-page="godaddy"] .cs-gd-kpi {
-      min-width: 0; gap: 8px; padding: 12px 10px; border-radius: 6px;
-    }
-    .sheet[data-page="godaddy"] .cs-gd-rd { height: 7px; }
-    .sheet[data-page="godaddy"] .cs-gd-rd--sm { height: 5px; }
-    .sheet[data-page="godaddy"] .cs-gd-rd--lg { height: 11px; border-radius: 3px; }
-    .sheet[data-page="godaddy"] .cs-gd-chart { gap: 6px; }
+    .sheet[data-page] .cs-back .page-back { grid-column: 2; justify-self: start; }
+  }
+  .sheet[data-page="godaddy"] .cs-hero--godaddy { padding: 0; background: none; border-radius: 0; color: var(--ink); }
+  /* Cover carries the title: mark large in the top-right corner, title
+     bottom left, so the two balance on the diagonal. */
+  .sheet[data-page="godaddy"] .cs-gd-cover {
+    display: grid; grid-template-columns: 1fr auto; grid-template-rows: auto 1fr;
+    min-height: 280px; padding: 40px;
+    border-radius: 6px; background: var(--gd-accent); margin-bottom: 40px;
+  }
+  .sheet[data-page="godaddy"] .cs-gd-cover img { grid-column: 2; grid-row: 1; width: clamp(64px, 7vw, 96px); height: auto; }
+  .sheet[data-page="godaddy"] .cs-gd-cover .cs-hero-title { grid-column: 1 / -1; grid-row: 2; align-self: end; }
+  /* The confidentiality note, condensed, as the title's subtitle. */
+  .sheet[data-page="godaddy"] .cs-gd-cover-note {
+    grid-column: 1 / -1; grid-row: 3; margin: 12px 0 0;
+    font-size: var(--fs-sm); line-height: 1.45; color: var(--gd-deep); opacity: .72;
+  }
+  .sheet[data-page="godaddy"] .cs-hero--godaddy .cs-hero-title,
+  :root .sheet[data-page="godaddy"] .cs-hero.cs-hero--godaddy .cs-hero-title {
+    /* Feed card title voice (--card-title, Bold, tight) at 32px. 38px read
+       too big; Regular and "@ GoDaddy" were tried and undone. */
+    margin: 0; font-family: var(--card-title); font-weight: 700;
+    font-size: 32px; line-height: 1.08; letter-spacing: -.05em; color: var(--gd-deep);
+    max-width: 22ch; text-wrap: balance;
+  }
+  .sheet[data-page="godaddy"] .cs-gd-meta {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin: 0;
+  }
+  .sheet[data-page="godaddy"] .cs-gd-meta dt {
+    margin-bottom: 8px; font-size: var(--fs-xs); text-transform: uppercase;
+    letter-spacing: var(--tracking-label); color: var(--gd-accent);
+  }
+  .sheet[data-page="godaddy"] .cs-gd-meta dd { margin: 0; font-size: var(--fs-md); line-height: 1.45; color: var(--ink-mid); }
+
+  /* ── Sections ── */
+  .sheet[data-page="godaddy"] .cs-section { padding-top: 88px; }
+  .sheet[data-page="godaddy"] .cs-section.is-ruled { margin-top: 88px; padding-top: 64px; border-top: 1px solid var(--line); }
+  .sheet[data-page="godaddy"] .cs-label {
+    display: block; margin: 0 0 14px; padding: 0; background: none; border-radius: 0;
+    font-family: var(--sans); font-size: var(--fs-xs); font-weight: 400; line-height: 1.2;
+    text-transform: uppercase; letter-spacing: var(--tracking-label); color: var(--ink-mid);
+  }
+  :root .sheet[data-page="godaddy"] .sheet-body .cs-gd-h {
+    margin: 0 0 16px; font-family: var(--sans); font-size: 24px; font-weight: 400;
+    line-height: 1.25; letter-spacing: -.02em; color: var(--ink); text-wrap: balance;
+  }
+  /* Team name on its own line above the headline, in the accent, so the
+     two teams are easy to tell apart while skimming. */
+  .sheet[data-page="godaddy"] .cs-gd-team {
+    display: block; margin-bottom: 10px; font-family: var(--mono); font-size: var(--fs-xs); line-height: 1.2;
+    text-transform: uppercase; letter-spacing: var(--tracking-label); color: var(--gd-accent);
+  }
+  .sheet[data-page="godaddy"] .cs-gd-p {
+    margin: 0; font-size: var(--fs-md); line-height: 1.6; color: var(--ink-mid); text-wrap: pretty;
+  }
+  .sheet[data-page="godaddy"] .cs-gd-p b { color: var(--ink); font-weight: 400; }
+  .sheet[data-page="godaddy"] .cs-gd-p b.cs-gd-hl { color: var(--gd-accent); }
+
+  /* Project index: three numbered columns, like the reference's process row. */
+  .sheet[data-page="godaddy"] .cs-gd-index {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 44px;
+  }
+  .sheet[data-page="godaddy"] .cs-gd-index a {
+    display: flex; flex-direction: column; gap: 6px; padding-top: 14px;
+    border-top: 1px solid var(--line); color: var(--ink); text-decoration: none;
+  }
+  .sheet[data-page="godaddy"] .cs-gd-index a:focus-visible { outline: 2px solid var(--gd-accent); outline-offset: 4px; }
+  /* Team tags share the sheet head meta style (mono role, 11px, uppercase, tracked). */
+  .sheet[data-page="godaddy"] .cs-gd-index span { font-family: var(--mono); font-size: var(--fs-xs); text-transform: uppercase; letter-spacing: var(--tracking-label); color: var(--gd-accent); }
+  .sheet[data-page="godaddy"] .cs-gd-index strong { font-size: var(--fs-base); font-weight: 400; }
+  .sheet[data-page="godaddy"] .cs-gd-index em { font-style: normal; font-size: var(--fs-sm); line-height: 1.5; color: var(--ink-mid); }
+
+
+  /* Section labels are hidden at every width: each headline already names
+     its team, so an eyebrow above it repeats it. Hidden visually, not
+     removed: buildSheetToc() reads the index from these labels, and screen
+     readers still get them. */
+  .sheet[data-page="godaddy"] .cs-label {
+    position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+    overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+  }
+
+  /* ── Figures ──
+     A plain surface, then a title + caption under it, outside the frame.
+     One system across every figure:
+       label   11px uppercase, tracked, ink-mid   (column heads, Before/After, PM/BA)
+       title   15px ink                           (step and stage names)
+       body    13px ink-mid                       (descriptions, row labels)
+       number  28px, -.03em                       (Weeks, Minutes, the alert)
+       dots    7px; lines 1px --line; data strokes 1.5px
+       accent  teal = the system or output; coral = something wrong */
+  .sheet[data-page="godaddy"] .cs-gd-fig { margin: 48px 0 0; }
+  .sheet[data-page="godaddy"] .cs-gd-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px 20px; margin-top: 40px; }
+  .sheet[data-page="godaddy"] .cs-gd-grid .cs-gd-fig { margin: 0; }
+  .sheet[data-page="godaddy"] .cs-gd-frame {
+    display: flex; flex-direction: column; justify-content: center;
+    aspect-ratio: 4 / 3; padding: 28px; border-radius: 6px; background: var(--gd-surface); overflow: hidden;
+  }
+  .sheet[data-page="godaddy"] .cs-gd-frame--wide { aspect-ratio: auto; padding: 32px; }
+  .sheet[data-page="godaddy"] .cs-gd-fig figcaption { display: flex; flex-direction: column; gap: 6px; padding-top: 18px; }
+  .sheet[data-page="godaddy"] .cs-gd-fig figcaption strong { font-size: var(--fs-base); font-weight: 400; color: var(--ink); }
+  .sheet[data-page="godaddy"] .cs-gd-fig figcaption span { font-size: 12.5px; line-height: 1.55; color: var(--ink-mid); }
+
+  /* Customer journey: four wireframe screens, one dashed ad slot moving
+     through each, so the placements read as a sequence. */
+  .sheet[data-page="godaddy"] .cs-gd-journey { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+  .sheet[data-page="godaddy"] .cs-gd-journey li { display: flex; flex-direction: column; gap: 4px; }
+  .sheet[data-page="godaddy"] .cs-gd-journey strong { margin-top: 14px; }
+  .sheet[data-page="godaddy"] .cs-gd-journey li > span { margin-top: 14px; font-size: var(--fs-xs); color: var(--ink-low); }
+  .sheet[data-page="godaddy"] .cs-gd-journey strong { font-size: var(--fs-md); font-weight: 400; color: var(--ink); }
+  .sheet[data-page="godaddy"] .cs-gd-screen {
+    display: flex; flex-direction: column; gap: 10px; aspect-ratio: 4 / 3; padding: 16px;
+    border: 1px solid var(--line); border-radius: 6px;
+  }
+  .sheet[data-page="godaddy"] .cs-gd-screen i { display: block; height: 6px; width: var(--w, 100%); border-radius: 3px; background: var(--gd-redact-soft); }
+  /* Just enough UI per screen to tell them apart: a search field, result
+     rows with an availability dot and an add button, a grid of
+     suggestions, cart lines with prices and a checkout button. One grid
+     for all four: two columns, four 22px rows, 8px gaps, so every row
+     lines up across the screens. Two line lengths (64% / 44%), one size
+     for every right-hand control, one height for every ad slot. */
+  .sheet[data-page="godaddy"] .cs-gd-screen {
+    display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: 22px; gap: 8px 6px;
+    align-content: center; padding: 14px; overflow: hidden;
+  }
+  .sheet[data-page="godaddy"] .cs-gd-screen .cs-gd-ad { height: auto; }
+  .sheet[data-page="godaddy"] .cs-gd-screen > :not(.is-tile, .cs-gd-w-tile) { grid-column: 1 / -1; }
+  .sheet[data-page="godaddy"] .cs-gd-w-row { display: flex; align-items: center; gap: 8px; min-width: 0; }
+  .sheet[data-page="godaddy"] .cs-gd-w-field {
+    display: flex; align-items: center; gap: 8px; padding: 0 10px;
+    border: 1px solid var(--line); border-radius: 11px;
+  }
+  .sheet[data-page="godaddy"] .cs-gd-w-field svg { width: 11px; height: 11px; flex: none; fill: none; stroke: var(--ink-low); stroke-width: 1.4; stroke-linecap: round; }
+  /* One dot style for every result row (mixed filled/hollow read as a
+     state nobody explains). */
+  .sheet[data-page="godaddy"] .cs-gd-w-row em { flex: none; width: 6px; height: 6px; border-radius: 50%; background: var(--gd-redact); }
+  .sheet[data-page="godaddy"] .cs-gd-w-row b { flex: none; margin-left: auto; width: 24px; height: 12px; border: 1px solid var(--line); border-radius: 3px; }
+  .sheet[data-page="godaddy"] .cs-gd-w-row b.is-price { height: 6px; border: 0; border-radius: 3px; background: var(--gd-redact-soft); }
+  .sheet[data-page="godaddy"] .cs-gd-w-tile { border: 1px solid var(--line); border-radius: 4px; }
+  .sheet[data-page="godaddy"] .cs-gd-ad.is-tile { justify-content: center; padding: 0; }
+  .sheet[data-page="godaddy"] .cs-gd-w-cta { border-radius: 4px; background: var(--gd-redact); }
+  .sheet[data-page="godaddy"] .cs-gd-ad {
+    display: flex; align-items: center; height: 24px; padding: 0 10px;
+    border: 1px dashed var(--gd-accent); border-radius: 4px;
+    font-size: 11px; color: var(--gd-accent);
+  }
+
+  /* Step flow: one continuous rule with a dot per step. Used for the metric
+     funnel, the experiment pipeline, and the eval stages, so the three
+     projects share one diagram language. The last step's dot is accented
+     where it's the output. */
+  .sheet[data-page="godaddy"] .cs-gd-steps {
+    list-style: none; margin: 0; padding: 0;
+    display: grid; grid-template-columns: repeat(4, 1fr);
+  }
+  .sheet[data-page="godaddy"] .cs-gd-steps--3 { grid-template-columns: repeat(3, 1fr); }
+  .sheet[data-page="godaddy"] .cs-gd-steps li {
+    position: relative; display: flex; flex-direction: column; gap: 6px;
+    padding: 22px 24px 0 0; border-top: 1px solid var(--line);
+  }
+  .sheet[data-page="godaddy"] .cs-gd-steps li::before {
+    content: ''; position: absolute; top: -4px; left: 0; width: 7px; height: 7px; border-radius: 50%;
+    background: var(--ink-low);
+  }
+  .sheet[data-page="godaddy"] .cs-gd-steps li.is-key::before { background: var(--gd-accent); }
+  .sheet[data-page="godaddy"] .cs-gd-steps span { font-size: var(--fs-xs); color: var(--ink-low); }
+  .sheet[data-page="godaddy"] .cs-gd-steps strong { font-size: var(--fs-md); font-weight: 400; color: var(--ink); }
+  .sheet[data-page="godaddy"] .cs-gd-steps em { font-style: normal; font-size: var(--fs-sm); line-height: 1.5; color: var(--ink-mid); }
+  .sheet[data-page="godaddy"] .cs-gd-steps li.is-key strong { color: var(--gd-accent); }
+
+  .sheet[data-page="godaddy"] .cs-gd-cuts { margin-top: 32px; padding-top: 28px; border-top: 1px solid var(--line); }
+  .sheet[data-page="godaddy"] .cs-gd-cuts > p {
+    margin: 0 0 16px; font-size: var(--fs-xs); text-transform: uppercase;
+    letter-spacing: var(--tracking-label); color: var(--ink-mid);
+  }
+
+  /* Mapping diagram */
+  .sheet[data-page="godaddy"] .cs-gd-map-svg { display: block; width: 100%; height: auto; }
+  .sheet[data-page="godaddy"] .cs-gd-map-svg text { font-family: var(--sans); font-size: 15px; fill: var(--ink); }
+  .sheet[data-page="godaddy"] .cs-gd-map-head text { font-size: 11px; fill: var(--ink-mid); text-transform: uppercase; letter-spacing: .08em; }
+  .sheet[data-page="godaddy"] .cs-gd-map-rule { stroke: var(--line); }
+  .sheet[data-page="godaddy"] .cs-gd-map-node circle { fill: var(--ink-low); }
+  .sheet[data-page="godaddy"] .cs-gd-map-node.is-new text,
+  .sheet[data-page="godaddy"] .cs-gd-map-node.is-new circle { fill: var(--gd-accent); }
+  .sheet[data-page="godaddy"] .cs-gd-map-link { fill: none; stroke: var(--ink-low); stroke-width: 1.5; }
+  .sheet[data-page="godaddy"] .cs-gd-map-link.is-before { stroke: var(--gd-warn); stroke-dasharray: 5 5; }
+  .sheet[data-page="godaddy"] .cs-gd-map-svg .cs-gd-map-note { font-size: 13px; fill: var(--gd-warn); }
+  .sheet[data-page="godaddy"] .cs-gd-map-track { fill: oklch(1 0 0 / 0.06); }
+  .sheet[data-page="godaddy"] .cs-gd-map-bar { fill: var(--gd-warn); transform-box: fill-box; transform-origin: left center; }
+  .sheet[data-page="godaddy"] .cs-gd-map-bar.is-a { transform: scaleX(.92); }
+  .sheet[data-page="godaddy"] .cs-gd-map-bar.is-b { transform: scaleX(.34); }
+
+  /* Monitor: drawn as the alert it sent, not a dashboard. One message
+     card: what moved, by how much, against what, and who got it. */
+  .sheet[data-page="godaddy"] .cs-gd-notice {
+    width: 100%; max-width: 560px; margin: 0 auto; padding: 20px 22px;
+    border: 1px solid var(--line); border-radius: 8px;
+  }
+  .sheet[data-page="godaddy"] .cs-gd-notice p { margin: 0; }
+  .sheet[data-page="godaddy"] .cs-gd-notice-head {
+    display: flex; align-items: center; gap: 8px; font-size: var(--fs-sm); color: var(--ink);
+  }
+  .sheet[data-page="godaddy"] .cs-gd-notice-head i { width: 7px; height: 7px; border-radius: 50%; background: var(--gd-warn); }
+  .sheet[data-page="godaddy"] .cs-gd-notice-head span { margin-left: auto; font-size: var(--fs-xs); color: var(--ink-low); }
+  .sheet[data-page="godaddy"] .cs-gd-notice-msg { margin-top: 10px !important; font-size: var(--fs-md); color: var(--ink-mid); }
+  .sheet[data-page="godaddy"] .cs-gd-notice-msg b { font-weight: 400; color: var(--ink); }
+  .sheet[data-page="godaddy"] .cs-gd-notice-body {
+    display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 24px; align-items: center; margin-top: 18px;
+  }
+  .sheet[data-page="godaddy"] .cs-gd-notice-num {
+    display: flex; flex-direction: column; gap: 4px;
+    font-size: 28px; letter-spacing: -.03em; line-height: 1; color: var(--gd-warn); font-variant-numeric: tabular-nums;
+  }
+  .sheet[data-page="godaddy"] .cs-gd-notice-num span { font-size: var(--fs-xs); letter-spacing: 0; color: var(--ink-low); }
+  .sheet[data-page="godaddy"] .cs-gd-spark { display: block; width: 100%; height: auto; }
+  .sheet[data-page="godaddy"] .cs-gd-spark-band { fill: none; stroke: var(--line); stroke-dasharray: 3 4; }
+  .sheet[data-page="godaddy"] .cs-gd-spark-line { fill: none; stroke: var(--ink-mid); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+  .sheet[data-page="godaddy"] .cs-gd-spark-dot { fill: var(--gd-warn); }
+  .sheet[data-page="godaddy"] .cs-gd-notice-foot {
+    margin-top: 16px !important; padding-top: 12px; border-top: 1px solid var(--line);
+    font-size: var(--fs-xs); color: var(--ink-low);
+  }
+
+  /* Before / after. Before: a sequence diagram of PM and BA trading
+     requests. After: the one readout the pipeline produces. Same frame,
+     so the contrast is the content, not the styling. */
+  .sheet[data-page="godaddy"] .cs-gd-big { justify-content: space-between; gap: 20px; }
+  .sheet[data-page="godaddy"] .cs-gd-big-head { display: flex; align-items: baseline; justify-content: space-between; }
+  .sheet[data-page="godaddy"] .cs-gd-big-head span { font-size: var(--fs-xs); text-transform: uppercase; letter-spacing: var(--tracking-label); color: var(--ink-mid); }
+  .sheet[data-page="godaddy"] .cs-gd-big-head b { font-size: 28px; font-weight: 400; letter-spacing: -.03em; line-height: 1; color: var(--ink-low); }
+  .sheet[data-page="godaddy"] .cs-gd-big.is-after { background: var(--gd-accent); }
+  .sheet[data-page="godaddy"] .cs-gd-big.is-after .cs-gd-big-head :is(span, b) { color: var(--gd-deep); }
+
+  .sheet[data-page="godaddy"] .cs-gd-handoff { display: block; width: 100%; height: auto; flex: 1; min-height: 0; }
+  .sheet[data-page="godaddy"] .cs-gd-handoff text { font-family: var(--sans); font-size: 11.5px; fill: var(--ink-mid); text-transform: uppercase; letter-spacing: .08em; }
+  .sheet[data-page="godaddy"] .cs-gd-lane { stroke: var(--line); stroke-dasharray: 2 4; }
+  .sheet[data-page="godaddy"] .cs-gd-hops line { stroke: var(--ink-low); stroke-width: 1.5; }
+  .sheet[data-page="godaddy"] .cs-gd-handoff marker path { fill: var(--ink-low); }
+
+  /* Readout: a dark card on the teal tile. Each row pairs a thin control
+     bar with a variant bar and states the lift, the way a finished
+     readout leads with the answer. */
+  .sheet[data-page="godaddy"] .cs-gd-readout {
+    --ro-ink: oklch(0.96 0.02 196); --ro-mid: oklch(0.80 0.04 200); --ro-ctrl: oklch(0.52 0.04 210);
+    /* Full frame width, matching the handoff diagram beside it, whose PM
+       and BA lanes now sit at the frame's edges. (Narrowing this card to
+       the old lanes looked odd.) The legend lives in the caption. */
+    display: flex; flex-direction: column; gap: 14px; padding: 20px 20px 22px;
+    margin-top: auto;
+    border-radius: 6px; background: var(--gd-deep);
+    box-shadow: 0 12px 32px -16px oklch(0.2 0.05 220 / 0.6);
+  }
+  .sheet[data-page="godaddy"] .cs-gd-readout p { margin: 0; }
+  .sheet[data-page="godaddy"] .cs-gd-readout-head {
+    display: flex; align-items: center; justify-content: space-between;
+    padding-bottom: 14px; border-bottom: 1px solid oklch(1 0 0 / 0.1);
+    font-size: var(--fs-sm); color: var(--ro-ink);
+  }
+  .sheet[data-page="godaddy"] .cs-gd-readout-row { display: grid; grid-template-columns: 96px minmax(0, 1fr) 48px; gap: 14px; align-items: center; }
+  .sheet[data-page="godaddy"] .cs-gd-readout-row span { font-size: var(--fs-sm); color: var(--ro-mid); }
+  .sheet[data-page="godaddy"] .cs-gd-readout-row b { font-size: var(--fs-sm); font-weight: 400; text-align: right; color: var(--gd-accent); font-variant-numeric: tabular-nums; }
+  .sheet[data-page="godaddy"] .cs-gd-bars { display: flex; flex-direction: column; gap: 4px; }
+  .sheet[data-page="godaddy"] .cs-gd-bars i { display: block; height: 4px; width: var(--w); border-radius: 2px; background: var(--ro-ctrl); }
+  .sheet[data-page="godaddy"] .cs-gd-bars i.is-v { height: 6px; border-radius: 3px; background: var(--gd-accent); }
+
+  /* Redaction bars + taxonomy */
+  .sheet[data-page="godaddy"] .cs-gd-rd { display: block; height: 7px; border-radius: 3px; background: var(--gd-redact); width: var(--w, 100%); }
+  .sheet[data-page="godaddy"] .cs-gd-taxo { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .sheet[data-page="godaddy"] .cs-gd-taxo div { display: flex; flex-direction: column; gap: 12px; }
+  .sheet[data-page="godaddy"] .cs-gd-taxo span { padding-bottom: 10px; border-bottom: 1px solid var(--line); font-size: var(--fs-sm); color: var(--ink); }
+  .sheet[data-page="godaddy"] .cs-gd-taxo .cs-gd-rd { height: 6px; background: var(--gd-redact-soft); }
+
+  @media (max-width: 640px) {
+    .sheet[data-page="godaddy"] :is(.cs-gd-grid, .cs-gd-index, .cs-gd-steps, .cs-gd-steps--3) { grid-template-columns: 1fr; }
+    .sheet[data-page="godaddy"] .cs-gd-steps { gap: 0; border-left: 1px solid var(--line); }
+    .sheet[data-page="godaddy"] .cs-gd-steps li { padding: 0 0 22px 22px; border-top: 0; }
+    .sheet[data-page="godaddy"] .cs-gd-steps li::before { top: 4px; left: -4px; }
+    .sheet[data-page="godaddy"] .cs-gd-journey { grid-template-columns: 1fr 1fr; }
+    .sheet[data-page="godaddy"] .cs-gd-meta { grid-template-columns: 1fr 1fr; }
+    :root .sheet[data-page="godaddy"] .cs-hero.cs-hero--godaddy .cs-hero-title { font-size: 28px; }
+    .sheet[data-page="godaddy"] .cs-gd-cover { min-height: 220px; padding: 28px; }
+    .sheet[data-page="godaddy"] .cs-gd-frame { aspect-ratio: auto; padding: 22px; }
+    .sheet[data-page="godaddy"] .cs-gd-big { min-height: 160px; }
+    .sheet[data-page="godaddy"] .cs-gd-frame--wide { padding: 18px; }
+    .sheet[data-page="godaddy"] .cs-section { padding-top: 64px; }
+    .sheet[data-page="godaddy"] .cs-section.is-ruled { margin-top: 56px; padding-top: 48px; }
+    .sheet[data-page="godaddy"] .cs-gd-fig { margin-top: 36px; }
   }
 
   /* Third pass on this hero. Dropped: the dark card (felt cold), the bubble
@@ -5976,7 +6290,7 @@
     .rail { display: none; }
     /* Clears .mobile-tabbar (fixed to the viewport bottom) so the last bit
        of scrollable content — copyright footer, final exp card, About's
-       Back to Work — never sits underneath it. */
+       Back to Feed — never sits underneath it. */
     .main { padding-bottom: 70px; }
     .topbar { padding: 14px 18px; }
     .banner { padding: 72px 32px 48px; max-height: none; }
@@ -6354,10 +6668,10 @@
   /* The line under a feed card's title is the same step as the role line
      under an Experience card's title, so the two kinds of card read alike. */
   :root .feed .pin :is(.pin-meta, .godaddy-caption, .brew-caption, .dream-caption, .habitat-caption,
-    .climate-caption, .studio-caption, .crow-caption) { font-size: var(--fs-xs); }
+    .climate-caption, .studio-caption, .crow-caption, .tesla-caption) { font-size: var(--fs-xs); }
   @media (min-width: 801px) {
     :root .feed .pin :is(.pin-meta, .godaddy-caption, .brew-caption, .dream-caption, .habitat-caption,
-      .climate-caption, .studio-caption, .crow-caption) { font-size: var(--fs-sm); }
+      .climate-caption, .studio-caption, .crow-caption, .tesla-caption) { font-size: var(--fs-sm); }
   }
   /* MD: compact-card text and figure titles in case studies */
   :root .sheet-body :is(.cs-gd-now-item p, .cs-feature p, .cs-product-principle p, .cs-decision-block p, .cs-gd-contact p) { font-size: var(--fs-md); line-height: 1.55; }
@@ -6432,13 +6746,13 @@
          above the routes so that opening a study slides them down. -->
     <nav class="rail-index" id="railIndex" aria-label="Case studies"></nav>
     <nav class="rail-nav">
-      <button class="rail-btn active" data-route="feed" title="Work" aria-label="Work" aria-current="page">
+      <button class="rail-btn active" data-route="feed" title="Feed" aria-label="Feed" aria-current="page">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
           <rect x="4" y="4" width="16" height="16" rx="3"/>
           <path d="M11 4v16"/>
           <path d="M11 11h9"/>
         </svg>
-        <span class="rail-label">Work</span>
+        <span class="rail-label">Feed</span>
       </button>
       <button class="rail-btn" data-route="experience" title="Experience" aria-label="Experience">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
@@ -6473,7 +6787,7 @@
       </span>
       <span class="mobile-tab-label">Experience</span>
     </button>
-    <button class="rail-btn active" data-route="feed" aria-label="Work" aria-current="page">
+    <button class="rail-btn active" data-route="feed" aria-label="Feed" aria-current="page">
       <span class="mobile-tab-icon">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
           <rect x="4" y="4" width="16" height="16" rx="3"/>
@@ -6481,7 +6795,7 @@
           <path d="M11 11h9"/>
         </svg>
       </span>
-      <span class="mobile-tab-label">Work</span>
+      <span class="mobile-tab-label">Feed</span>
     </button>
     <button class="rail-btn" data-route="about" aria-label="About">
       <span class="mobile-tab-icon">
@@ -6537,7 +6851,7 @@
           <span class="topbar-updated" id="topbarUpdated">Updated Nov 2026</span>
           <button class="page-back" type="button" id="topbarBack" data-back-to-feed hidden>
             <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 8H3M7 3 3 8l4 5"/></svg>
-            Back to Work
+            Back to Feed
           </button>
         </span>
       </div>
@@ -6577,37 +6891,23 @@
       <div class="feed" id="feed">
 
         <div class="feed-col">
-          <!-- GoDaddy -->
-          <article class="pin" data-cat="viz" data-page="godaddy" data-title="GoDaddy" data-year="2026" aria-label="Open the GoDaddy agent evaluation case study">
-            <div class="art art-charcoal art-godaddy ar-45">
-              <img class="godaddy-illustration" src="assets/images/godaddy-icon.svg" alt="">
-              <div class="godaddy-mark">
-                <h3>GoDaddy</h3>
-                <span class="godaddy-caption">Internship</span>
+          <!-- Tesla (upcoming; no case study yet, so it doesn't open) -->
+          <article class="pin" data-cat="ux swe" data-page="tesla" data-title="Tesla" data-year="2027" data-cursor-label="Starting Jan 2027" data-no-open aria-label="Tesla, upcoming internship">
+            <div class="art art-cream art-tesla ar-45">
+              <img class="tesla-illustration" src="assets/images/tesla-icon-black.svg" alt="">
+              <div class="tesla-mark">
+                <h3>Tesla</h3>
+                <span class="tesla-caption">Product Engineering</span>
               </div>
             </div>
           </article>
 
-          <!-- ESD climate survey case study -->
-          <article class="pin" data-cat="viz" data-page="climate" data-title="The Neutral Response" data-year="2026">
-            <div class="art art-yellow ar-45">
-              <div class="climate-mark">
-                <h3>
-                  <span class="climate-title">The Neutral<br>Response</span>
-                </h3>
-              </div>
-              <div class="climate-etched-graphic" aria-hidden="true">
-                <svg viewBox="0 0 320 82" preserveAspectRatio="none">
-                  <defs>
-                    <clipPath id="climate-fill-clip" clipPathUnits="userSpaceOnUse">
-                      <rect class="climate-fill-reveal" x="-4" y="0" width="334" height="82"/>
-                    </clipPath>
-                  </defs>
-                  <g clip-path="url(#climate-fill-clip)">
-                    <polygon class="climate-etched-fill" points="-4,45 42,31 82,39 124,23 161,32 202,15 244,23 282,6 330,4 330,82 -4,82" fill="oklch(0.72 0.09 90 / 0.28)"/>
-                    <polyline class="climate-trace" points="-4,45 42,31 82,39 124,23 161,32 202,15 244,23 282,6 330,4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" vector-effect="non-scaling-stroke"/>
-                  </g>
-                </svg>
+          <!-- brew. -->
+          <article class="pin" data-cat="ux swe" data-page="brew" data-title="brew." data-year="2026" aria-label="Open the brew product case study">
+            <div class="art art-cream art-brew ar-45">
+              <img class="brew-illustration" src="assets/images/brew-mug-icon.svg" alt="">
+              <div class="brew-mark">
+                <img class="brew-logo" src="assets/images/brew-logo.png" alt="brew.">
               </div>
             </div>
           </article>
@@ -6660,12 +6960,13 @@
         </div>
 
         <div class="feed-col">
-          <!-- brew. -->
-          <article class="pin" data-cat="ux swe" data-page="brew" data-title="brew." data-year="2026" aria-label="Open the brew product case study">
-            <div class="art art-cream art-brew ar-45">
-              <img class="brew-illustration" src="assets/images/brew-mug-icon.svg" alt="">
-              <div class="brew-mark">
-                <img class="brew-logo" src="assets/images/brew-logo.png" alt="brew.">
+          <!-- GoDaddy -->
+          <article class="pin" data-cat="viz" data-page="godaddy" data-title="GoDaddy" data-year="2026" aria-label="Open the GoDaddy agent evaluation case study">
+            <div class="art art-charcoal art-godaddy ar-45">
+              <img class="godaddy-illustration" src="assets/images/godaddy-icon.svg" alt="">
+              <div class="godaddy-mark">
+                <h3>GoDaddy</h3>
+                <span class="godaddy-caption">Product Analytics</span>
               </div>
             </div>
           </article>
@@ -6736,17 +7037,33 @@
             </div>
           </article>
 
-          <!-- The CROW redesign -->
-          <article class="pin" data-cat="ux studio" data-page="crow" data-title="The CROW" data-year="2026" data-cursor-label="Under construction" aria-label="The CROW, work in progress">
-            <div class="art art-plum art-crow ar-45">
-              <div class="pin-meta">WIP</div>
-              <h3>The<br>CROW</h3>
+          <!-- ESD climate survey case study -->
+          <article class="pin" data-cat="viz" data-page="climate" data-title="The Neutral Response" data-year="2026">
+            <div class="art art-yellow ar-45">
+              <div class="climate-mark">
+                <h3>
+                  <span class="climate-title">The Neutral<br>Response</span>
+                </h3>
+              </div>
+              <div class="climate-etched-graphic" aria-hidden="true">
+                <svg viewBox="0 0 320 82" preserveAspectRatio="none">
+                  <defs>
+                    <clipPath id="climate-fill-clip" clipPathUnits="userSpaceOnUse">
+                      <rect class="climate-fill-reveal" x="-4" y="0" width="334" height="82"/>
+                    </clipPath>
+                  </defs>
+                  <g clip-path="url(#climate-fill-clip)">
+                    <polygon class="climate-etched-fill" points="-4,45 42,31 82,39 124,23 161,32 202,15 244,23 282,6 330,4 330,82 -4,82" fill="oklch(0.72 0.09 90 / 0.28)"/>
+                    <polyline class="climate-trace" points="-4,45 42,31 82,39 124,23 161,32 202,15 244,23 282,6 330,4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" vector-effect="non-scaling-stroke"/>
+                  </g>
+                </svg>
+              </div>
             </div>
           </article>
         </div>
 
       </div>
-      <div class="feed-empty" id="feedEmpty" aria-live="polite">Nothing in this board yet.</div>
+      <div class="feed-empty" id="feedEmpty" aria-live="polite">Nothing in this feed yet.</div>
       <footer class="copyright">© 2026 Zainab Ahsan</footer>
     </section>
 
@@ -6936,9 +7253,9 @@
               </span>
             </button>
           </div>
-          <button class="page-back exp-back-top" type="button" id="expBackTop">
-            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 13V3M3 7l5-4 5 4"/></svg>
-            Back to top
+          <button class="exp-back-top" type="button" id="expBackTop">
+            <span class="exp-scroll-cue-line is-up" aria-hidden="true"></span>
+            <span>Back to top</span>
           </button>
         </div>
       </div>
@@ -6962,11 +7279,11 @@
       <span class="smt-option" data-mode-option="swe">SWE</span>
     </button>
     <div class="sheet-actions">
-      <!-- The same Back to Work pill About and Experience use, so every route
+      <!-- The same Back to Feed pill About and Experience use, so every route
            out of a subview is the same control. -->
       <button class="page-back sheet-close" id="sheetClose" type="button">
-        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 8H3M7 3 3 8l4 5"/></svg>
-        Back to Work
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 2.5H4.5a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1H9"/><path d="M7 8h6.5M11 5.5 13.5 8 11 10.5"/></svg>
+        Back to Feed
       </button>
     </div>
   </div>
@@ -6998,7 +7315,7 @@
   /* ─────────────────────────────────────────────────────────
    * WORK RAIL ENTRY STORYBOARD
    *
-   * Runs once per page load, and only when Work is the initial route.
+   * Runs once per page load, and only when Feed is the initial route.
    *
    *    0ms   rail rests compact for the first rendered frame
    *  180ms   rail expands and reveals its navigation labels
@@ -7093,12 +7410,12 @@
       eyebrow: 'Personal Project',
       custom: `
         <div class="cs-hero cs-hero--brew">
-          <div class="cs-brew-topline">
-            <div class="cs-brew-actions" aria-label="Project links">
+          <div class="cs-cover">
+            <div class="cs-cover-actions cs-brew-actions" aria-label="Project links">
               <a class="cs-cta-btn" href="https://www.figma.com/design/fRDum7bCiXLQUExZ5Kdqx8/brew.?node-id=76-4&amp;p=f&amp;t=LZwBOvpgaqXkDuEh-0" target="_blank" rel="noopener noreferrer">Figma ↗</a>
             </div>
+            <h2 class="cs-hero-title"><img class="cs-brew-title-logo" src="assets/images/brew-logo.png" alt="brew."></h2>
           </div>
-          <h2 class="cs-hero-title"><img class="cs-brew-title-logo" src="assets/images/brew-logo.png" alt="brew."></h2>
           <dl class="cs-hero-meta">
             <div><dt>Timeline</dt><dd>2026</dd></div>
             <div><dt>Role</dt><dd>Product design + front-end</dd></div>
@@ -7108,7 +7425,8 @@
         </div>
 
         <div class="cs-section">
-          <span class="cs-label">Overview</span>
+          <span class="cs-label">TL;DR</span>
+          <h3 class="cs-question">TL;DR</h3>
           <div class="cs-copy cs-overview">
             <p>A cafe-discovery app organized around what someone needs from a space, with meaningful save states and one shared system for comments and reviews.</p>
           </div>
@@ -7116,6 +7434,7 @@
 
         <div class="cs-section">
           <span class="cs-label">Stack + Ownership</span>
+          <h3 class="cs-question">What I owned, and what it&rsquo;s built on.</h3>
           <div class="cs-two-col">
             <div class="cs-feature">
               <h3>Stack</h3>
@@ -7139,6 +7458,7 @@
 
         <div class="cs-section">
           <span class="cs-label">Product Principles</span>
+          <h3 class="cs-question">Three principles behind the product.</h3>
           <div class="cs-product-principles">
             <div class="cs-product-principle">
               <span>01</span>
@@ -7160,6 +7480,7 @@
 
         <div class="cs-section cs-iterations-section">
           <span class="cs-label">Comment Section</span>
+          <h3 class="cs-question">One shared system for comments and reviews.</h3>
 
           <div class="cs-iteration-player cs-scroll-flow cs-rating-flow" data-iteration-player data-iteration-rank="1">
             <div class="cs-iteration-visual" aria-live="polite">
@@ -7249,6 +7570,7 @@
 
         <div class="cs-section cs-iterations-section">
           <span class="cs-label">Directions</span>
+          <h3 class="cs-question">Getting directions without searching twice.</h3>
 
           <div class="cs-iteration-player cs-scroll-flow cs-directions-flow" data-iteration-player data-iteration-rank="2">
             <div class="cs-iteration-visual" aria-live="polite">
@@ -7293,6 +7615,7 @@
 
         <div class="cs-section cs-iterations-section">
           <span class="cs-label">Save</span>
+          <h3 class="cs-question">Three save states instead of one bookmark.</h3>
 
           <div class="cs-iteration-player cs-scroll-flow cs-save-flow" data-iteration-player data-iteration-rank="3">
             <div class="cs-iteration-visual" aria-live="polite">
@@ -7365,6 +7688,7 @@
         <!--
         <div class="cs-section">
           <span class="cs-label">Onboarding</span>
+          <h3 class="cs-question">Onboarding</h3>
           <div class="cs-flow-placeholder">
             <div>
               <div class="cs-flow-placeholder-meta"><span>02</span><span class="cs-flow-placeholder-status">Not yet designed</span></div>
@@ -7381,6 +7705,7 @@
 
         <div class="cs-section">
           <span class="cs-label">Splash + Loading</span>
+          <h3 class="cs-question">Splash and loading</h3>
           <div class="cs-flow-placeholder">
             <div>
               <div class="cs-flow-placeholder-meta"><span>03</span><span class="cs-flow-placeholder-status">Work in progress</span></div>
@@ -7396,7 +7721,8 @@
         </div>
 
         <div class="cs-section">
-          <span class="cs-label">Directions</span>
+          <span class="cs-label">Handoff</span>
+          <h3 class="cs-question">Handing a saved cafe off to directions</h3>
           <div class="cs-flow-placeholder">
             <div>
               <div class="cs-flow-placeholder-meta"><span>04</span><span class="cs-flow-placeholder-status">Work in progress</span></div>
@@ -7414,6 +7740,7 @@
 
         <div class="cs-section">
           <span class="cs-label">Current Outcome</span>
+          <h3 class="cs-question">A working prototype, end to end.</h3>
           <div class="cs-impact-callout">
             <span class="cs-impact-line">A working prototype connects cafe discovery to saving, directions, comments, and ratings in one place.</span>
           </div>
@@ -7421,6 +7748,7 @@
 
         <div class="cs-section">
           <span class="cs-label">Next Iteration</span>
+          <h3 class="cs-question">What I&rsquo;d validate next.</h3>
           <div class="cs-learnings">
             <div class="cs-learning">Validate the find → save → visit → review loop with usage data, align the rating summary visual with its score, and make moderation actions easier to discover.</div>
           </div>
@@ -7432,9 +7760,11 @@
       meta: 'Data Viz · Survey Analysis',
       custom: `
         <div class="cs-hero cs-hero--climate">
-          <div class="cs-hero-topline">
-            <h2 class="cs-hero-title">A closer look at<br><em>neutral perspectives.</em></h2>
-            <a class="cs-cta-btn" href="https://public.tableau.com/app/profile/zainab.ahsan/viz/GroupIndividualNeutralResponsesAnalysisESDFamilySurvey/ESDFamilySurveyNeutralResponsesAnalysis" target="_blank" rel="noopener noreferrer">View on Tableau ↗</a>
+          <div class="cs-cover">
+            <div class="cs-cover-actions">
+              <a class="cs-cta-btn" href="https://public.tableau.com/app/profile/zainab.ahsan/viz/GroupIndividualNeutralResponsesAnalysisESDFamilySurvey/ESDFamilySurveyNeutralResponsesAnalysis" target="_blank" rel="noopener noreferrer">View on Tableau ↗</a>
+            </div>
+            <h2 class="cs-hero-title">A closer look at <em>neutral perspectives.</em></h2>
           </div>
           <dl class="cs-hero-meta">
             <div><dt>Timeline</dt><dd>2026</dd></div>
@@ -7445,7 +7775,8 @@
         </div>
 
         <div class="cs-section">
-          <span class="cs-label">Overview</span>
+          <span class="cs-label">TL;DR</span>
+          <h3 class="cs-question">TL;DR</h3>
           <div class="cs-copy cs-overview">
             <p><strong>22% of ~6,000 family survey responses were neutral.</strong> I helped Edmonds School District's equity team see how it shifted by topic, school, race, and language.</p>
           </div>
@@ -7483,6 +7814,7 @@
 
         <div class="cs-section">
           <span class="cs-label">Data + Method</span>
+          <h3 class="cs-question">How the neutral rate was measured.</h3>
           <div class="cs-copy">
             <table>
               <tbody>
@@ -7590,6 +7922,7 @@
 
         <div class="cs-section">
           <span class="cs-label">Analytical + Design Decisions</span>
+          <h3 class="cs-question">Four decisions behind the charts.</h3>
           <div class="cs-decision-block">
             <h3>01 / Making neutral the focus</h3>
             <p>A typical Likert chart buries neutral in the middle between positive and negative. I reorganized each view around neutral percentage instead, sorted highest to lowest. That simple change exposed patterns that disappeared when the same data was read for agreement.</p>
@@ -7612,6 +7945,7 @@
 
         <div class="cs-section cs-section--yellow">
           <span class="cs-label">Impact</span>
+          <h3 class="cs-question">A number the equity team could investigate.</h3>
           <div class="cs-impact-callout">
             <span class="cs-impact-n">22%</span>
             <ul class="cs-impact-list">
@@ -8129,68 +8463,207 @@
       eyebrow: 'Case Study',
       custom: `
         <div class="cs-hero cs-hero--godaddy">
-          <div class="cs-hero-top">
-            <h2 class="cs-hero-title">Analytics and AI evaluation at <em>GoDaddy</em></h2>
-            <img class="cs-hero-mark" src="assets/images/godaddy-icon-black.svg" alt="" aria-hidden="true">
+          <div class="cs-gd-cover">
+            <img src="assets/images/godaddy-icon-black.svg" alt="" aria-hidden="true">
+            <h2 class="cs-hero-title">Data systems for product decisions @ GoDaddy</h2>
+            <p class="cs-gd-cover-note">Visuals are recreated, numbers changed, and internal names and details left out to keep GoDaddy data confidential.</p>
           </div>
-          <dl class="cs-hero-meta">
-            <div><dt>Timeline</dt><dd>July 2026 – Present</dd></div>
+          <dl class="cs-gd-meta">
+            <div><dt>Timeline</dt><dd>July – December 2026</dd></div>
             <div><dt>Role</dt><dd>Data Analytics Intern, Product</dd></div>
-            <div><dt>Teams</dt><dd>Commerce, Media Solutions</dd></div>
-            <div><dt>Tools</dt><dd>SQL, Python, Langfuse, Redshift, QuickSight, Claude Code</dd></div>
+            <div><dt>Teams</dt><dd>Commerce<br>Media Solutions</dd></div>
+            <div><dt>Tools</dt><dd>SQL, Python, Redshift, QuickSight, Langfuse</dd></div>
           </dl>
         </div>
 
         <div class="cs-section">
-          <span class="cs-label">Overview</span>
-          <div class="cs-copy cs-overview">
-            <p>I work with two product teams at GoDaddy. On Media Solutions (domain marketing), I own the team&rsquo;s SQL queries, datasets, dashboards, and <strong>KPI reporting</strong>, and I&rsquo;ve been fixing data mapping issues to make that reporting more accurate. On Commerce, I built the <strong>experiment analysis pipelines</strong> and designed an <strong>evaluation framework for a production LLM agent</strong>, which I&rsquo;m now implementing with engineering.</p>
-          </div>
+          <span class="cs-label">TL;DR</span>
+          <h3 class="cs-gd-h">TL;DR</h3>
+          <p class="cs-gd-p">I spent six months as a Data Analytics Intern at GoDaddy, working across the Commerce and Media Solutions product teams. I joined to do analytics, and got to explore quite a bit beyond it. On Media Solutions, I owned reporting for a search advertising platform, fixed mapping errors that sent data to the wrong product, and built a daily check that alerts owners when a metric moves out of range. On Commerce, I automated experiment readouts that used to take weeks, and designed a framework for finding where a production LLM agent fails.</p>
+          <nav class="cs-gd-index" aria-label="Projects in this case study">
+            <a href="#godaddy-media"><span>Media Solutions</span><strong>Domain advertising</strong><em>Owned the data, reporting, and monitoring behind a search advertising platform.</em></a>
+            <a href="#godaddy-experiments"><span>Commerce</span><strong>Product experimentation</strong><em>Automated experiment readouts, from weeks to minutes.</em></a>
+            <a href="#godaddy-eval"><span>Commerce</span><strong>AI evaluation</strong><em>Designed a framework to find where a production LLM agent fails.</em></a>
+          </nav>
         </div>
 
-        <div class="cs-section">
-          <span class="cs-label">Work</span>
-
-          <div class="cs-gd-now">
-            <div class="cs-gd-now-item">
-              <h3>KPI reporting for domain marketing</h3>
-              <p>I own KPI reporting for the domain marketing team end to end: the databases, queries, scheduled runs, and dashboards, plus which stakeholder requests go first. I&rsquo;ve also been fixing data mapping issues so the numbers the team reports are more accurate.</p>
+        <div class="cs-section is-ruled" id="godaddy-media">
+          <span class="cs-label">Domain advertising</span>
+          <h3 class="cs-gd-h"><span class="cs-gd-team">Media Solutions</span> Analytics for a search advertising platform.</h3>
+          <p class="cs-gd-p">I was the <b class="cs-gd-hl">primary analyst</b> for Media Solutions. I wrote the SQL, maintained the datasets, ran automated reporting and dashboards, and handled requests from stakeholders. Doing that well meant learning how the ad products worked, how customers moved through the site, and how the team made money from placements.</p>
+          <figure class="cs-gd-fig">
+            <div class="cs-gd-frame cs-gd-frame--wide">
+              <ol class="cs-gd-journey" aria-label="An illustrative customer journey with an ad placement at each stage">
+                <li><div class="cs-gd-screen">
+                  <div class="cs-gd-w-field"><svg viewBox="0 0 12 12" aria-hidden="true"><circle cx="5" cy="5" r="3.5"/><path d="M7.6 7.6 10.5 10.5"/></svg><i style="--w:56%"></i></div>
+                  <span class="cs-gd-ad">Ad</span>
+                  <div class="cs-gd-w-row"><i style="--w:64%"></i></div>
+                  <div class="cs-gd-w-row"><i style="--w:44%"></i></div>
+                </div><strong>Search</strong></li>
+                <li><div class="cs-gd-screen">
+                  <div class="cs-gd-w-row"><em></em><i style="--w:64%"></i><b></b></div>
+                  <div class="cs-gd-w-row"><em></em><i style="--w:44%"></i><b></b></div>
+                  <span class="cs-gd-ad">Ad</span>
+                  <div class="cs-gd-w-row"><em></em><i style="--w:56%"></i><b></b></div>
+                </div><strong>Results</strong></li>
+                <li><div class="cs-gd-screen">
+                  <div class="cs-gd-w-row"><i style="--w:44%"></i></div>
+                  <span class="cs-gd-w-tile"></span><span class="cs-gd-ad is-tile">Ad</span>
+                  <span class="cs-gd-ad is-tile">Ad</span><span class="cs-gd-w-tile"></span>
+                  <div class="cs-gd-w-row"><i style="--w:64%"></i></div>
+                </div><strong>Recommendations</strong></li>
+                <li><div class="cs-gd-screen">
+                  <div class="cs-gd-w-row"><i style="--w:64%"></i><b class="is-price"></b></div>
+                  <div class="cs-gd-w-row"><i style="--w:44%"></i><b class="is-price"></b></div>
+                  <span class="cs-gd-ad">Ad</span>
+                  <span class="cs-gd-w-cta"></span>
+                </div><strong>Cart</strong></li>
+              </ol>
             </div>
-            <div class="cs-gd-now-item">
-              <h3>Experiment readouts: weeks &rarr; minutes</h3>
-              <p>The experimentation platform couldn&rsquo;t conclude tests on our multi-part conversion metric. I built SQL and Python pipelines in Redshift that calculate it alongside engagement and KPIs, and automated readouts into QuickSight dashboards and executive decks.</p>
+            <figcaption><strong>Connecting customers and advertisers</strong><span>Customers search for a domain, and advertisers pay to show their extensions at points along the way. This journey and its placements are illustrative.</span></figcaption>
+          </figure>
+          <figure class="cs-gd-fig">
+            <div class="cs-gd-frame cs-gd-frame--wide">
+              <ol class="cs-gd-steps">
+                <li><strong>Fill rate</strong><em>Are eligible opportunities receiving ads?</em></li>
+                <li><strong>Click-through</strong><em>Are customers engaging with placements?</em></li>
+                <li><strong>Conversion</strong><em>Is engagement turning into purchases?</em></li>
+                <li class="is-key"><strong>Revenue &amp; cost</strong><em>What business value is it generating?</em></li>
+              </ol>
             </div>
-          </div>
+            <figcaption><strong>Measuring performance across the customer journey</strong><span>I read each metric against the one before it. When a number dropped, I checked campaigns, traffic, ad visibility, and attribution before trusting the reporting itself.</span></figcaption>
+          </figure>
+          <figure class="cs-gd-fig">
+            <div class="cs-gd-frame cs-gd-frame--wide">
+              <svg class="cs-gd-map-svg" viewBox="0 0 960 300" role="img" aria-label="Three ad placements feed two products. A stale mapping rule counts a new placement toward Product A, inflating A and under-reporting B.">
+                <g class="cs-gd-map-head">
+                  <text x="24" y="36">Ad placement</text>
+                  <text x="420" y="36" text-anchor="middle">Mapping</text>
+                  <text x="584" y="36">Product</text>
+                  <text x="760" y="36">Reported performance</text>
+                </g>
+                <line class="cs-gd-map-rule" x1="24" y1="56" x2="936" y2="56"/>
 
-          <div class="cs-gd-project">
-            <div class="cs-gd-locked" role="img" aria-label="Reconstruction of the evaluation system's structure: rows of production conversations, each flagged as passing or as a routing, retrieval, or generation error. All conversation content is redacted.">
-                <span class="cs-gd-seal" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4.5" y="10.5" width="15" height="10" rx="2.6"/><path d="M8.2 10.5V7.2a3.8 3.8 0 0 1 7.6 0v3.3"/></svg></span>
-              <div class="cs-gd-bar" aria-hidden="true">
-                <span class="cs-gd-dot"></span><span class="cs-gd-dot"></span><span class="cs-gd-dot"></span>
+                <g class="cs-gd-map-node"><text x="24" y="106">Search results</text><circle cx="290" cy="101" r="3.5"/></g>
+                <g class="cs-gd-map-node"><text x="24" y="166">Recommended alternatives</text><circle cx="290" cy="161" r="3.5"/></g>
+                <g class="cs-gd-map-node is-new"><text x="24" y="226">New placement</text><circle cx="290" cy="221" r="3.5"/></g>
+
+                <path class="cs-gd-map-link" d="M294 101 C 420 101, 440 121, 566 121"/>
+                <path class="cs-gd-map-link" d="M294 161 C 420 161, 440 191, 566 191"/>
+                <path class="cs-gd-map-link is-before" d="M294 221 C 430 221, 430 121, 566 121"/>
+                <text class="cs-gd-map-note is-before" x="430" y="268" text-anchor="middle">Stale rule: counted toward A</text>
+
+                <g class="cs-gd-map-node"><circle cx="570" cy="121" r="3.5"/><text x="584" y="126">Product A</text></g>
+                <g class="cs-gd-map-node"><circle cx="570" cy="191" r="3.5"/><text x="584" y="196">Product B</text></g>
+
+                <rect class="cs-gd-map-track" x="760" y="112" width="176" height="18" rx="3"/>
+                <rect class="cs-gd-map-bar is-a" x="760" y="112" width="176" height="18" rx="3"/>
+                <rect class="cs-gd-map-track" x="760" y="182" width="176" height="18" rx="3"/>
+                <rect class="cs-gd-map-bar is-b" x="760" y="182" width="176" height="18" rx="3"/>
+              </svg>
+            </div>
+            <figcaption><strong>Maintaining data integrity as the product evolved</strong><span>When new placements launched, old mapping rules sometimes assigned them to the wrong product. I traced these errors through the queries and datasets, fixed the reporting logic, and documented the rules. Simplified example.</span></figcaption>
+          </figure>
+          <figure class="cs-gd-fig">
+            <div class="cs-gd-frame cs-gd-frame--wide">
+              <div class="cs-gd-notice" role="img" aria-label="An automated alert: impressions fell 12.4 percent, outside the expected range. Sent to the metric owner.">
+                <p class="cs-gd-notice-head"><i></i>Performance alert<span>Daily check</span></p>
+                <p class="cs-gd-notice-msg"><b>Impressions</b> fell outside the expected range.</p>
+                <div class="cs-gd-notice-body">
+                  <p class="cs-gd-notice-num">&minus;12.4%<span>vs. recent trend</span></p>
+                  <svg class="cs-gd-spark" viewBox="0 0 440 100" aria-hidden="true">
+                    <rect class="cs-gd-spark-band" x="1" y="34" width="438" height="32" rx="4"/>
+                    <polyline class="cs-gd-spark-line" points="5.5,50 38.5,46 71.5,54 104.5,48 137.5,44 170.5,52 203.5,47 236.5,50 269.5,45 302.5,53 335.5,49 368.5,51 401.5,48 434.5,90"/>
+                    <circle class="cs-gd-spark-dot" cx="434.5" cy="90" r="4"/>
+                  </svg>
+                </div>
+                <p class="cs-gd-notice-foot">Sent to the metric owner</p>
               </div>
-              <div class="cs-gd-rows" aria-hidden="true">
-                <div class="cs-gd-row"><span class="cs-gd-rd" style="--w:74%"></span><span class="cs-gd-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5L19.5 6.5"/></svg></span></div>
-                <div class="cs-gd-row"><span class="cs-gd-rd" style="--w:58%"></span><span class="cs-gd-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12H10l8.5-7M10 12l8.5 7M14.5 5h4v4M14.5 19h4v-4"/></svg></span></div>
-                <div class="cs-gd-row"><span class="cs-gd-rd" style="--w:86%"></span><span class="cs-gd-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5L19.5 6.5"/></svg></span></div>
-                <div class="cs-gd-row"><span class="cs-gd-rd" style="--w:63%"></span><span class="cs-gd-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.75" cy="10.75" r="6.25"/><path d="M15.25 15.25l4.25 4.25"/></svg></span></div>
-                <div class="cs-gd-row"><span class="cs-gd-rd" style="--w:49%"></span><span class="cs-gd-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 6.5h15M4.5 12h15M4.5 17.5h9"/></svg></span></div>
-                <div class="cs-gd-row"><span class="cs-gd-rd" style="--w:71%"></span><span class="cs-gd-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5L19.5 6.5"/></svg></span></div>
-              </div>
             </div>
-            <div>
-              <h3>Catching where a production LLM agent fails</h3>
-              <p>I designed an evaluation framework that flags routing, retrieval, and generation errors in live traffic, and I&rsquo;m now building it on Langfuse with engineering. A paired taxonomy breaks conversation quality down by topic, business vertical, and customer segment.</p>
-            </div>
-          </div>
+            <figcaption><strong>Automating performance monitoring</strong><span>I built a daily check that compares each metric with its recent trend and sends an alert to the metric&rsquo;s owner when it moves outside the expected range. Values are fictional.</span></figcaption>
+          </figure>
         </div>
 
-        <div class="cs-section">
-          <span class="cs-label">More info</span>
-          <div class="cs-gd-contact">
-            <p>The products, data, and dashboards I worked on are private, so the artifacts above keep their structure and drop their contents.</p>
-            <p>Happy to talk through the evaluation design, the taxonomy, or how the reporting was put together. Reach me at <b>zahsan9@uw.edu</b>.</p>
+        <div class="cs-section is-ruled" id="godaddy-experiments">
+          <span class="cs-label">Product experimentation</span>
+          <h3 class="cs-gd-h"><span class="cs-gd-team">Commerce</span> Experiment readouts for product managers, from weeks to minutes.</h3>
+          <p class="cs-gd-p">Commerce PMs relied on experiment readouts to make product decisions, but their tests were measured on a multi-part conversion metric the experimentation platform couldn&rsquo;t calculate. Each readout was built by hand, through rounds of back and forth between PM and BA. I wrote SQL and Python pipelines in Redshift that calculate the metric along with engagement and other KPIs, and fed the results into QuickSight dashboards and executive decks, so PMs got a readout without waiting on a manual build.</p>
+          <div class="cs-gd-grid">
+            <figure class="cs-gd-fig">
+              <div class="cs-gd-frame cs-gd-big">
+                <div class="cs-gd-big-head"><span>Before</span><b>Weeks</b></div>
+                <svg class="cs-gd-handoff" viewBox="0 0 400 230" role="img" aria-label="Many requests passing back and forth between a PM and a BA before a readout is ready.">
+                  <defs><marker id="gdArrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L8 4 L0 8 Z"/></marker></defs>
+                  <text x="12" y="22" text-anchor="start">PM</text>
+                  <text x="388" y="22" text-anchor="end">BA</text>
+                  <line class="cs-gd-lane" x1="12" y1="34" x2="12" y2="222"/>
+                  <line class="cs-gd-lane" x1="388" y1="34" x2="388" y2="222"/>
+                  <g class="cs-gd-hops"><line x1="12" y1="58" x2="388" y2="68" marker-end="url(#gdArrow)"/><line x1="388" y1="80" x2="12" y2="90" marker-end="url(#gdArrow)"/><line x1="12" y1="102" x2="388" y2="112" marker-end="url(#gdArrow)"/><line x1="388" y1="124" x2="12" y2="134" marker-end="url(#gdArrow)"/><line x1="12" y1="146" x2="388" y2="156" marker-end="url(#gdArrow)"/><line x1="388" y1="168" x2="12" y2="178" marker-end="url(#gdArrow)"/><line x1="12" y1="190" x2="388" y2="200" marker-end="url(#gdArrow)"/></g>
+                </svg>
+              </div>
+              <figcaption><strong>Manual readouts</strong><span>Each test meant rounds of requests and revisions between PM and BA before a readout was ready.</span></figcaption>
+            </figure>
+            <figure class="cs-gd-fig">
+              <div class="cs-gd-frame cs-gd-big is-after">
+                <div class="cs-gd-big-head"><span>After</span><b>Minutes</b></div>
+                <div class="cs-gd-readout" role="img" aria-label="A single automated readout comparing control and variant on conversion, engagement, and KPIs.">
+                  <p class="cs-gd-readout-head">Experiment readout</p>
+                  <div class="cs-gd-readout-row"><span>Conversion</span><div class="cs-gd-bars"><i style="--w:58%"></i><i class="is-v" style="--w:72%"></i></div><b>+4.2%</b></div>
+                  <div class="cs-gd-readout-row"><span>Engagement</span><div class="cs-gd-bars"><i style="--w:64%"></i><i class="is-v" style="--w:68%"></i></div><b>+1.1%</b></div>
+                  <div class="cs-gd-readout-row"><span>KPIs</span><div class="cs-gd-bars"><i style="--w:50%"></i><i class="is-v" style="--w:61%"></i></div><b>+2.6%</b></div>
+                </div>
+              </div>
+              <figcaption><strong>Automated pipeline</strong><span>One run produces a finished readout with the metric, engagement, and KPIs. Gray is control, teal is the variant. Values are fictional.</span></figcaption>
+            </figure>
           </div>
+          <figure class="cs-gd-fig">
+            <div class="cs-gd-frame cs-gd-frame--wide">
+              <ol class="cs-gd-steps">
+                <li><strong>Experiment data</strong><em>Exposure, engagement, and conversion events.</em></li>
+                <li><strong>SQL + Python in Redshift</strong><em>The multi-part conversion metric, engagement, and KPIs.</em></li>
+                <li><strong>Statistical comparison</strong><em>Each variant measured against control.</em></li>
+                <li class="is-key"><strong>Automated readout</strong><em>QuickSight dashboards for PMs and executive decks.</em></li>
+              </ol>
+            </div>
+            <figcaption><strong>The experiment analysis workflow</strong><span>Every new test runs through the same steps, so a readout no longer starts from scratch. Simplified from the production setup.</span></figcaption>
+          </figure>
         </div>
+
+        <div class="cs-section is-ruled" id="godaddy-eval">
+          <span class="cs-label">AI evaluation</span>
+          <h3 class="cs-gd-h"><span class="cs-gd-team">Commerce</span> Evaluating a production LLM agent.</h3>
+          <p class="cs-gd-p">The team had an overall quality score for its agent, but it didn&rsquo;t show why conversations failed. I designed a framework that tags each failure in live traffic with the stage where it happened, and worked with engineering on implementing it in Langfuse.</p>
+          <figure class="cs-gd-fig">
+            <div class="cs-gd-frame cs-gd-frame--wide">
+              <ol class="cs-gd-steps cs-gd-steps--3">
+                <li><strong>Routing</strong><em>Did the agent select the appropriate workflow?</em></li>
+                <li><strong>Retrieval</strong><em>Did it retrieve relevant information?</em></li>
+                <li><strong>Generation</strong><em>Did it produce an appropriate response?</em></li>
+              </ol>
+              <div class="cs-gd-cuts">
+                                <div class="cs-gd-taxo">
+                  <div><span>Topic</span><i class="cs-gd-rd" style="--w:80%"></i><i class="cs-gd-rd" style="--w:56%"></i></div>
+                  <div><span>Business vertical</span><i class="cs-gd-rd" style="--w:62%"></i><i class="cs-gd-rd" style="--w:84%"></i></div>
+                  <div><span>Customer segment</span><i class="cs-gd-rd" style="--w:72%"></i><i class="cs-gd-rd" style="--w:58%"></i></div>
+                </div>
+              </div>
+            </div>
+            <figcaption><strong>An evaluation framework for a production agent</strong><span>Routing, retrieval, and generation failures each need a different fix. Breaking failure rates down by topic, business vertical, and customer segment shows which customers a problem affects. Values redacted.</span></figcaption>
+          </figure>
+        </div>
+
+        <div class="cs-section is-ruled">
+          <span class="cs-label">Reflection</span>
+          <h3 class="cs-gd-h">What I took away</h3>
+          <p class="cs-gd-p">A lot of the work turned out to be keeping data correct. On Media Solutions, a small product change could break reporting several steps away, so I had to know the product as well as the tables. On Commerce, the most useful work was automating analysis the team repeated for every test. The projects I liked most were the ones where the next analysis got easier because of something I built.</p>
+        </div>
+
+        <div class="cs-section is-ruled">
+          <span class="cs-label">Confidentiality</span>
+          <h3 class="cs-gd-h">Want to learn more?</h3>
+          <p class="cs-gd-p">The visuals here are reconstructions with made-up data, and internal names, metrics, and implementation details are left out. I&rsquo;m happy to go through the work in more detail at <b>zahsan9@uw.edu</b>.</p>
+        </div>
+
       `
     },
     releases: {
@@ -8206,12 +8679,12 @@
       eyebrow: 'Hackathon Project',
       custom: `
         <div class="cs-hero cs-hero--habitat">
-          <div class="cs-habitat-topline">
-            <div class="cs-habitat-actions" aria-label="Project links">
+          <div class="cs-cover">
+            <div class="cs-cover-actions cs-habitat-actions" aria-label="Project links">
               <a class="cs-cta-btn" href="https://github.com/zahsan9/uwbhacks26" target="_blank" rel="noopener noreferrer">Repo ↗</a>
             </div>
+            <h2 class="cs-hero-title"><img class="cs-habitat-title-logo" src="assets/images/habitat-logo.png" alt="HABITAT"></h2>
           </div>
-          <h2 class="cs-hero-title"><img class="cs-habitat-title-logo" src="assets/images/habitat-logo.png" alt="HABITAT"></h2>
           <dl class="cs-hero-meta">
             <div><dt>Timeline</dt><dd>48-hour hackathon, 2026</dd></div>
             <div><dt>Role</dt><dd>Visual + product design</dd></div>
@@ -8221,7 +8694,8 @@
         </div>
 
         <div class="cs-section">
-          <span class="cs-label">Overview</span>
+          <span class="cs-label">TL;DR</span>
+          <h3 class="cs-question">TL;DR</h3>
           <div class="cs-copy cs-overview">
             <p>A gamified habit tracker where each HealthKit-synced habit grows its own island, so checking in feels like visiting a place, not reading a guilt-driven dashboard.</p>
           </div>
@@ -8229,6 +8703,7 @@
 
         <div class="cs-section">
           <span class="cs-label">Stack + Ownership</span>
+          <h3 class="cs-question">What I led, and what it&rsquo;s built on.</h3>
           <div class="cs-two-col">
             <div class="cs-feature">
               <h3>Stack</h3>
@@ -8252,6 +8727,7 @@
 
         <div class="cs-section">
           <span class="cs-label">Product Principles</span>
+          <h3 class="cs-question">Three principles behind the product.</h3>
           <div class="cs-product-principles">
             <div class="cs-product-principle">
               <span>01</span>
@@ -8273,6 +8749,7 @@
 
         <div class="cs-section">
           <span class="cs-label">Signup</span>
+          <h3 class="cs-question">The first screen anyone sees.</h3>
           <figure class="cs-fig cs-fig--phone">
             <div class="cs-fig-head">
               <h4 class="cs-fig-title">The real signup screen</h4>
@@ -8297,6 +8774,7 @@
 
         <div class="cs-section">
           <span class="cs-label">Home Dashboard</span>
+          <h3 class="cs-question">A home screen that leads with the avatar.</h3>
           <div class="cs-copy">
             <p>The home screen leads with the avatar and two numbers, streak and health, before anything else. Below it, Habitat Strength rolls every island into one percentage, and each island gets its own row with a status word (Needs Care, Stable) instead of burying that detail in a settings page.</p>
           </div>
@@ -8324,6 +8802,7 @@
 
         <div class="cs-section">
           <span class="cs-label">World Map</span>
+          <h3 class="cs-question">A map instead of a list.</h3>
           <div class="cs-copy">
             <p>Tapping into the world replaces the dashboard's list with a spatial map: every island sits at the end of a dashed path from home, so checking in feels like visiting a place instead of scrolling a settings list. Tapping any island opens its detail view.</p>
           </div>
@@ -8373,6 +8852,7 @@
 
         <div class="cs-section">
           <span class="cs-label">Avatar Health</span>
+          <h3 class="cs-question">Four states, four sprites.</h3>
           <div class="cs-copy">
             <p>The avatar has four states, thriving, healthy, sick, and critical, backed by four distinct animated sprites, not one sprite recolored. Motion carries the rest of the signal: the idle bob slows from 1.6s at thriving to 3.5s at critical, so decline reads in movement before anyone reads the message underneath.</p>
           </div>
@@ -8410,6 +8890,7 @@
 
         <div class="cs-section">
           <span class="cs-label">Design Decisions</span>
+          <h3 class="cs-question">Four decisions and their tradeoffs.</h3>
           <div class="cs-decision-block">
             <h3>01 / Health as sprite and palette, not a percentage</h3>
             <p>A numeric health bar would have been faster to build, but it asks someone to read a number and translate it into a feeling. The avatar swaps to a different sprite per state and slows its idle animation as health drops, while every island swaps its full color palette, so the state is legible at a glance, in a screenshot, without reading a single digit.</p>
@@ -8430,6 +8911,7 @@
 
         <div class="cs-section">
           <span class="cs-label">Current Outcome</span>
+          <h3 class="cs-question">Built and submitted in about 48 hours.</h3>
           <div class="cs-impact-callout">
             <span class="cs-impact-line">Built and submitted in about 48 hours: a working iOS prototype with real HealthKit step sync, five hand-drawn islands, and a four-state avatar that visibly degrades when habits lapse. Submitted to Devpost with no placement to report.</span>
           </div>
@@ -8437,6 +8919,7 @@
 
         <div class="cs-section">
           <span class="cs-label">Next Iteration</span>
+          <h3 class="cs-question">Making photo verification trustworthy.</h3>
           <div class="cs-learnings">
             <div class="cs-learning">The photo-verification pipeline was the hardest part to get right in 48 hours and shipped less reliable than the rest of the app. The real next step is making that pipeline trustworthy, then following our own hackathon roadmap: sleep, hydration, and mindfulness islands beyond steps, and customizable worlds and companions.</div>
           </div>
@@ -8661,6 +9144,21 @@
     if (player) selectIterationPlayerStep(player, control.dataset.iterationControl);
   });
 
+  /* In-study anchors (section index, figure refs, project index) scroll the
+     sheet themselves. Left to the browser they would rewrite location.hash,
+     and the hash router treats any non-#work/ hash as "leave the study". */
+  sheet.addEventListener('click', event => {
+    // A study can carry its own Back control in the body (GoDaddy pins one
+    // bottom right); it defers to the head's real one so routing stays single.
+    if (event.target.closest('[data-sheet-back]')) { document.getElementById('sheetClose').click(); return; }
+    const link = event.target.closest('a[href^="#"]');
+    if (!link || link.getAttribute('href').startsWith('#work/')) return;
+    const target = sheet.querySelector(link.getAttribute('href'));
+    if (!target) return;
+    event.preventDefault();
+    target.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'start' });
+  });
+
   sheetBody.addEventListener('keydown', event => {
     const control = event.target.closest('[data-iteration-control]');
     if (!control || (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight')) return;
@@ -8815,6 +9313,7 @@
     sheetBody.style.opacity = '0';
     switchSheetTimer = setTimeout(() => {
       sheetBody.innerHTML = buildSheetHTML(page, null);
+      syncBodyBack();
       initializeIterationPlayers(sheetBody);
       buildSheetToc();
       window.bindCursorSurfaces?.(sheetBody);
@@ -8862,7 +9361,7 @@
      into view and is settling by the time it is properly on screen. The
      original -14% did the opposite — it held the trigger until the block was
      already well inside the viewport, so every reveal read as a pop. */
-  const REVEAL = { stagger: 60, maxSteps: 4, rootMargin: '0px 0px 12% 0px' };
+  const REVEAL = { stagger: 70, maxSteps: 4, rootMargin: '0px 0px -10% 0px' };
   let sheetRevealObserver = null;
   let revealFailsafe = null;
 
@@ -8884,6 +9383,7 @@
     // A section's children stagger within it; anything sitting directly in
     // the body (the hero, a WIP note) is a block on its own.
     [...sheetBody.children].forEach(node => {
+      if (node.hasAttribute('data-no-reveal')) return; // pinned chrome, e.g. a body Back control
       if (node.classList.contains('cs-section')) [...node.children].forEach(tag);
       else tag(node, 0);
     });
@@ -8935,7 +9435,13 @@
       const link = document.createElement('a');
       link.className = 'cs-toc-link';
       link.href = `#${section.id}`;
-      link.textContent = label;
+      // Text sits in a span stacked over a hidden Bold copy (::before), so
+      // the row is already as tall as its Bold state: a label that wraps
+      // when current doesn't push the index down when it becomes current.
+      link.dataset.label = label;
+      const text = document.createElement('span');
+      text.textContent = label;
+      link.appendChild(text);
       list.appendChild(link);
       return link;
     });
@@ -9031,7 +9537,7 @@
   function openSheet(key, srcEl, { indexId, fromHistory = false } = {}) {
     const p = PAGES[key]; if (!p) return;
     // Only move keyboard focus when a keyboard-focused control opened the
-    // study. A direct URL should not make Back to Work look selected.
+    // study. A direct URL should not make Back to Feed look selected.
     const moveKeyboardFocus = !fromHistory && document.activeElement?.matches(':focus-visible');
     // A rail-index click's indexId already names which discipline row was
     // clicked ("swe:brew") — that's the mode to open in, when this study
@@ -9087,6 +9593,7 @@
         /* Switching studies swaps the paper under an open sheet too. */
         syncRootPaper();
         sheetBody.innerHTML = buildSheetHTML(page, srcEl);
+        syncBodyBack();
         initializeIterationPlayers(sheetBody);
         buildSheetToc();
         window.bindCursorSurfaces?.(sheetBody);
@@ -9145,12 +9652,29 @@
 
     // Update back button text
     if (source === 'about') {
-      sheetClose.innerHTML = `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 8H3M7 3 3 8l4 5"/></svg>Back to About`;
+      sheetClose.innerHTML = `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 2.5H4.5a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1H9"/><path d="M7 8h6.5M11 5.5 13.5 8 11 10.5"/></svg>Back to About`;
       sheetClose.setAttribute('aria-label', 'Back to About');
     } else {
-      sheetClose.innerHTML = `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 8H3M7 3 3 8l4 5"/></svg>Back to Work`;
-      sheetClose.setAttribute('aria-label', 'Back to Work');
+      sheetClose.innerHTML = `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 2.5H4.5a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1H9"/><path d="M7 8h6.5M11 5.5 13.5 8 11 10.5"/></svg>Back to Feed`;
+      sheetClose.setAttribute('aria-label', 'Back to Feed');
     }
+    syncBodyBack();
+  }
+  // Every study gets its Back control as the body's last child (pinned
+  // bottom right by CSS), mirroring the head's label and deferring to it.
+  function syncBodyBack() {
+    const sheetClose = document.getElementById('sheetClose');
+    if (!sheetBody.querySelector('.cs-back')) {
+      const wrap = document.createElement('div');
+      wrap.className = 'cs-back';
+      wrap.setAttribute('data-no-reveal', '');
+      wrap.innerHTML = '<button class="page-back" type="button" data-sheet-back></button>';
+      sheetBody.appendChild(wrap);
+    }
+    sheetBody.querySelectorAll('[data-sheet-back]').forEach(btn => {
+      btn.innerHTML = sheetClose.innerHTML;
+      btn.setAttribute('aria-label', sheetClose.getAttribute('aria-label') || 'Back to Feed');
+    });
   }
 
   function closeSheet({ fromHistory = false } = {}) {
@@ -9236,7 +9760,8 @@
     el.setAttribute('role', 'button');
     const label = el.querySelector('h3, .title')?.textContent?.trim().replace(/\s+/g, ' ');
     if (label) el.setAttribute('aria-label', label);
-    const isUnderConstruction = () => el.dataset.cursorLabel === 'Under construction';
+    // Under-construction studies and cards with no study yet (data-no-open) don't open.
+    const isUnderConstruction = () => el.dataset.cursorLabel === 'Under construction' || el.hasAttribute('data-no-open');
     el.addEventListener('click', e => {
       if (!isUnderConstruction()) { sheetOpenedFrom = 'feed'; openSheet(el.dataset.page, el); return; }
       // No custom cursor on touch to say why nothing opens, so say it here.
@@ -9793,7 +10318,7 @@
     // construction has nothing to open — it stays in the feed, where its WIP
     // badge means something. Finish one and it appears here on its own.
     const casePins = pins.filter(pin =>
-      pin.dataset.page && pin.dataset.cursorLabel !== 'Under construction');
+      pin.dataset.page && pin.dataset.cursorLabel !== 'Under construction' && !pin.hasAttribute('data-no-open'));
     RAIL_INDEX_CATS.forEach(cat => {
       const label = CAT_LABELS[cat];
       const group = casePins
@@ -10510,7 +11035,7 @@ function setRoute(name, { history: historyMode = 'push' } = {}) {
       b.setAttribute('aria-current', isActive ? 'page' : 'false');
     });
     // One header everywhere (email, LinkedIn, resume | ...). After the
-    // divider, the feed shows the Updated tag; other pages show Back to Work.
+    // divider, the feed shows the Updated tag; other pages show Back to Feed.
     swapTopbarSlot(name === 'feed' ? topbarUpdated : topbarBack);
     topbar.classList.toggle('is-exp', name === 'experience');
 
@@ -10568,7 +11093,7 @@ function setRoute(name, { history: historyMode = 'push' } = {}) {
   }
   document.querySelectorAll('.rail-btn[data-route]').forEach(b => b.addEventListener('click', e => {
     // The rail stays reachable while a sheet is open now, so leaving for
-    // another route (or back to Work) has to put the panel away first.
+    // another route (or back to Feed) has to put the panel away first.
     closeSheet();
     setRoute(b.dataset.route);
     // A pointer click leaves focus on the button, so :focus-within holds the
