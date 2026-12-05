@@ -1183,7 +1183,9 @@
   }
   /* About's card titles ("Hi, I'm Zainab!", "How I work.", ...) are Regular
      by request, keeping the tight display tracking. */
-  :root :is(.ab-stack-title, .ab-stack-empty-label) { font-weight: 400; }
+  /* Element-qualified so it matches the bold rule above, whose :is() takes
+     the weight of `.exp-card h3`; coming later, this one wins. */
+  :root :is(div.ab-stack-title, span.ab-stack-empty-label) { font-weight: 400; }
   /* Case-study text, in the system's people-card pattern: a Bold, dark,
      slightly tight subheading over Regular body in a soft gray, so weight
      and colour carry the hierarchy. Hero titles and section labels keep
