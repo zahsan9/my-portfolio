@@ -1678,13 +1678,12 @@
     position: absolute; top: 30px; right: 30px;
     /* Same width as the Tesla card's mark, so the two logo cards match. */
     width: 52px; height: auto; display: block;
-    /* White, like the card's name and caption: the black mark inverted. */
-    filter: invert(1); opacity: 0.95;
+    opacity: 0.95;
   }
-  /* The feed's gray card, with the case study's teal carried by the mark
-     only; name and caption stay white. (A teal card, a dark-teal card and
-     teal text were tried.) */
-  .art-godaddy h3 { font-size: clamp(24px, 2.1vw, 30px); }
+  /* The feed's gray card, with the case study's teal carried by the mark,
+     the name and the caption. (A teal card, a dark-teal card, and white
+     text with a white mark were tried.) */
+  .art-godaddy h3 { font-size: clamp(24px, 2.1vw, 30px); color: oklch(0.80 0.13 196); }
   .art-godaddy .godaddy-mark {
     margin-top: auto; margin-bottom: 0; width: 100%;
     display: flex; flex-direction: column; align-items: flex-start; gap: 10px;
@@ -1692,7 +1691,7 @@
   .art-godaddy .godaddy-caption {
     font-family: var(--mono); font-size: 9px; line-height: 1.5;
     text-transform: uppercase; letter-spacing: var(--tracking-label);
-    color: #fff; opacity: 0.7;
+    color: oklch(0.80 0.13 196); opacity: 0.72;
   }
 
   /* Tesla pin: same two-element layout as GoDaddy (mark top right, name
@@ -6965,7 +6964,7 @@
           <!-- GoDaddy -->
           <article class="pin" data-cat="viz" data-page="godaddy" data-title="GoDaddy" data-year="2026" aria-label="Open the GoDaddy agent evaluation case study">
             <div class="art art-charcoal art-godaddy ar-45">
-              <img class="godaddy-illustration" src="assets/images/godaddy-icon-black.svg" alt="">
+              <img class="godaddy-illustration" src="assets/images/godaddy-icon.svg" alt="">
               <div class="godaddy-mark">
                 <h3>GoDaddy</h3>
                 <span class="godaddy-caption">Product Analytics</span>
