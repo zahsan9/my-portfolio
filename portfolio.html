@@ -1678,7 +1678,8 @@
     position: absolute; top: 30px; right: 30px;
     /* Same width as the Tesla card's mark, so the two logo cards match. */
     width: 40px; height: auto; display: block;
-    opacity: 0.95;
+    /* White, like the card's name and caption: the black mark inverted. */
+    filter: invert(1); opacity: 0.95;
   }
   /* The feed's gray card, with the case study's teal carried by the mark
      only; name and caption stay white. (A teal card, a dark-teal card and
@@ -6964,7 +6965,7 @@
           <!-- GoDaddy -->
           <article class="pin" data-cat="viz" data-page="godaddy" data-title="GoDaddy" data-year="2026" aria-label="Open the GoDaddy agent evaluation case study">
             <div class="art art-charcoal art-godaddy ar-45">
-              <img class="godaddy-illustration" src="assets/images/godaddy-icon.svg" alt="">
+              <img class="godaddy-illustration" src="assets/images/godaddy-icon-black.svg" alt="">
               <div class="godaddy-mark">
                 <h3>GoDaddy</h3>
                 <span class="godaddy-caption">Product Analytics</span>
