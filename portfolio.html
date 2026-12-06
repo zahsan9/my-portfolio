@@ -3651,24 +3651,6 @@
      corner on each. Positioned against the card itself (the header is
      not a containing block), behind the text. */
   .ab-stack-header:has(> .ab-card-foot) { flex: 1; gap: 0; padding-right: 36px; min-height: 0; }
-  /* Currently: brew's own mug mark (square cup, S handle) redrawn in the
-     same line-and-hatch style,
-     kept in the card's centred layout. */
-
-  .ab-illo-brew :is(path) { vector-effect: non-scaling-stroke; }
-  .ab-illo-brew g { stroke-width: 4.5px; }
-
-  /* Currently: outlined feature pills with room to breathe; full white
-     text, a softer white outline. */
-  .ab-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; max-width: 330px; }
-  .ab-pills span {
-    padding: 7px 13px; border-radius: 999px; line-height: 1.2;
-    font-size: var(--fs-xs); color: oklch(1 0 0);
-    box-shadow: inset 0 0 0 1px oklch(1 0 0 / 0.5);
-  }
-  /* brew's three save states read as names, so they're Bold. */
-  .ab-pills em { font-style: normal; font-weight: 700; }
-
   /* About: one small hatched sparkle in the same line style, sitting on
      the lower-left edge of the photo circle (positioned from the right/top
      so it follows the photo, which is anchored there too). */
@@ -3691,11 +3673,6 @@
   /* The text sits above the vertical tab's label (which is centred on the
      card's height), so it can run closer to the card's right edge. */
   .ab-stack-header:has(> .ab-illo--compass) { padding-right: 6px; }
-  /* Currently: text top left (date, title, line, pills); brew's mug rises
-     from the bottom, tilted and cropped by the card's edge. */
-  .ab-illo--brew { width: 92%; bottom: -16%; right: -6%; transform: rotate(-9deg); }
-  .ab-stack-header:has(> .ab-illo--brew) .ab-card-foot { margin-top: 0; }
-  .ab-stack-header:has(> .ab-illo--brew) .ab-card-eyebrow { margin-bottom: 14px; }
   .ab-stack-header:has(> .ab-illo--compass) .ab-card-foot > p { margin-left: auto; }
   .ab-card-foot > p { margin: 10px 0 0; max-width: 36ch; font-size: 13.5px; line-height: 1.5; opacity: .8; }
   .ab-card-foot > p strong { font-weight: 700; }
@@ -4992,22 +4969,29 @@
     --gd-col: 1040px;
   }
 
-  /* ── Pill buttons: one hover ──
-     The Back to Feed / About controls and the case-study links (Figma,
-     Repo, Tableau) fill black on hover with their label and icon turning
-     white, on the system's own motion tokens; the door icon's arrow steps
-     out. Only the pinned case-study Back is white at rest (it floats over
-     content); the rest keep their own rest look. The Experience email pill
-     keeps the header's quiet style, and Back to top is a reversed Scroll
-     cue. (A liquid fill and an all-white rest state were tried and dropped.) */
+  /* ── Pill buttons: hover ──
+     Back to Feed / About hover like the rail's nav buttons (soft control
+     fill; inverted on the case study's white pinned pill), and the door
+     icon's arrow steps out. The case-study links (Figma, Repo, Tableau)
+     fill black with white text. Motion uses the system's tokens. (A liquid
+     fill, an all-white rest state and an all-black hover were tried.) */
   :where(#topbarBack, #sheetClose, .cs-back .page-back, .cs-cta-btn) {
     transition: background-color var(--motion-fast) var(--ease-out), color var(--motion-fast) var(--ease-out), box-shadow var(--motion-fast) var(--ease-out);
   }
   :where(#topbarBack, #sheetClose, .cs-back .page-back) svg path:last-child {
     transition: transform var(--motion-fast) var(--ease-out);
   }
-  :root :is(#topbarBack, #sheetClose, .cs-back .page-back, .cs-cta-btn):is(:hover, :focus-visible) {
+  :root .cs-cta-btn:is(:hover, :focus-visible) {
     background: oklch(0.14 0 0); color: oklch(0.98 0 0); box-shadow: 0 0 0 1px oklch(0.14 0 0); opacity: 1;
+  }
+  /* Back to Feed hovers like the rail's nav buttons: the soft control fill
+     with ink text. The case study's pinned pill is white, so it takes the
+     same move inverted: the light theme's control fill under dark ink. */
+  :root :is(#topbarBack, #sheetClose):is(:hover, :focus-visible) {
+    background: var(--control-soft); color: var(--ink); box-shadow: none;
+  }
+  :root .cs-back .page-back:is(:hover, :focus-visible) {
+    background: oklch(0.90 0.005 262); color: oklch(0.2 0 0); box-shadow: none;
   }
   :is(#topbarBack, #sheetClose, .cs-back .page-back):is(:hover, :focus-visible) svg path:last-child { transform: translateX(1.5px); }
   @media (prefers-reduced-motion: reduce) {
@@ -7154,29 +7138,23 @@
       <div class="ab-stack">
         <div class="ab-stack-card art-blue" role="button" tabindex="0">
           <div class="ab-stack-tab" aria-hidden="true"><span>Currently</span></div>
-          <div class="ab-stack-header">
-            <svg class="ab-illo ab-illo--brew ab-illo-brew" viewBox="1036 1592 356 272" aria-hidden="true">
-                <defs>
-                  <filter id="abRough3" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="1" seed="4"/><feDisplacementMap in="SourceGraphic" scale="2.4"/></filter>
-                  <pattern id="abDots3" width="3.8" height="3.8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="1.9" y1="0" x2="1.9" y2="3.8" stroke="currentColor" stroke-width="1"/></pattern>
-                </defs>
-                <path d="M1050.35 1606.89 H1259.49 V1809.725 A40 40 0 0 1 1219.49 1849.725 H1090.35 A40 40 0 0 1 1050.35 1809.725 Z" fill="url(#abDots3)"/>
-                <path d="M1377.83 1764.68C1377.81 1771.63 1376.41 1778.12 1373.63 1784.14C1370.84 1790.03 1366.6 1794.81 1360.91 1798.47C1355.22 1802 1348.08 1803.76 1339.49 1803.74L1257.94 1804.41L1257.99 1773.12L1343.51 1773.27C1345.1 1773.28 1346.55 1772.89 1347.87 1772.1C1349.2 1771.32 1350.26 1770.27 1351.05 1768.96C1351.85 1767.65 1352.25 1766.21 1352.25 1764.64C1352.25 1763.06 1351.86 1761.62 1351.07 1760.31C1350.28 1759 1349.22 1757.95 1347.9 1757.16C1346.58 1756.37 1345.13 1755.97 1343.54 1755.97L1309.64 1755.91C1301.44 1755.9 1294.5 1754.18 1288.83 1750.76C1283.15 1747.34 1278.86 1742.68 1275.96 1736.78C1272.94 1730.74 1271.43 1723.99 1271.44 1716.52C1271.45 1709.05 1272.99 1702.37 1276.04 1696.47C1278.96 1690.58 1283.26 1685.93 1288.95 1682.54C1294.64 1679.14 1301.58 1677.45 1309.78 1677.46L1343.68 1677.52C1345.27 1677.52 1346.72 1677.13 1348.05 1676.35C1349.37 1675.57 1350.43 1674.52 1351.22 1673.21C1352.02 1671.77 1352.42 1670.26 1352.42 1668.69C1352.43 1667.12 1352.03 1665.67 1351.24 1664.36C1350.45 1663.05 1349.39 1662 1348.07 1661.21C1346.75 1660.42 1345.3 1660.03 1343.71 1660.02L1273.92 1659.9L1273.98 1629.42L1339.8 1629.54C1348.4 1629.56 1355.53 1631.4 1361.21 1635.08C1366.88 1638.63 1371.11 1643.43 1373.87 1649.46C1376.64 1655.36 1378.01 1661.79 1378 1668.74C1377.99 1675.68 1376.59 1682.17 1373.8 1688.19C1371.01 1694.09 1366.78 1698.86 1361.09 1702.52C1355.4 1706.18 1348.25 1708.01 1339.66 1707.99L1305.96 1707.93C1304.24 1707.93 1302.72 1708.32 1301.39 1709.1C1300.07 1709.89 1299.01 1710.93 1298.22 1712.24C1297.42 1713.55 1297.02 1714.99 1297.02 1716.57C1297.02 1718.14 1297.41 1719.65 1298.2 1721.09C1298.99 1722.4 1300.05 1723.45 1301.37 1724.24C1302.69 1725.03 1304.21 1725.43 1305.92 1725.43L1339.63 1725.49C1348.22 1725.5 1355.36 1727.35 1361.03 1731.03C1366.71 1734.58 1370.93 1739.37 1373.7 1745.41C1376.46 1751.31 1377.84 1757.74 1377.83 1764.68Z" fill="url(#abDots3)"/>
-                <g filter="url(#abRough3)" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M1050.35 1606.89 H1259.49 V1809.725 A40 40 0 0 1 1219.49 1849.725 H1090.35 A40 40 0 0 1 1050.35 1809.725 Z"/>
-                  <path d="M1377.83 1764.68C1377.81 1771.63 1376.41 1778.12 1373.63 1784.14C1370.84 1790.03 1366.6 1794.81 1360.91 1798.47C1355.22 1802 1348.08 1803.76 1339.49 1803.74L1257.94 1804.41L1257.99 1773.12L1343.51 1773.27C1345.1 1773.28 1346.55 1772.89 1347.87 1772.1C1349.2 1771.32 1350.26 1770.27 1351.05 1768.96C1351.85 1767.65 1352.25 1766.21 1352.25 1764.64C1352.25 1763.06 1351.86 1761.62 1351.07 1760.31C1350.28 1759 1349.22 1757.95 1347.9 1757.16C1346.58 1756.37 1345.13 1755.97 1343.54 1755.97L1309.64 1755.91C1301.44 1755.9 1294.5 1754.18 1288.83 1750.76C1283.15 1747.34 1278.86 1742.68 1275.96 1736.78C1272.94 1730.74 1271.43 1723.99 1271.44 1716.52C1271.45 1709.05 1272.99 1702.37 1276.04 1696.47C1278.96 1690.58 1283.26 1685.93 1288.95 1682.54C1294.64 1679.14 1301.58 1677.45 1309.78 1677.46L1343.68 1677.52C1345.27 1677.52 1346.72 1677.13 1348.05 1676.35C1349.37 1675.57 1350.43 1674.52 1351.22 1673.21C1352.02 1671.77 1352.42 1670.26 1352.42 1668.69C1352.43 1667.12 1352.03 1665.67 1351.24 1664.36C1350.45 1663.05 1349.39 1662 1348.07 1661.21C1346.75 1660.42 1345.3 1660.03 1343.71 1660.02L1273.92 1659.9L1273.98 1629.42L1339.8 1629.54C1348.4 1629.56 1355.53 1631.4 1361.21 1635.08C1366.88 1638.63 1371.11 1643.43 1373.87 1649.46C1376.64 1655.36 1378.01 1661.79 1378 1668.74C1377.99 1675.68 1376.59 1682.17 1373.8 1688.19C1371.01 1694.09 1366.78 1698.86 1361.09 1702.52C1355.4 1706.18 1348.25 1708.01 1339.66 1707.99L1305.96 1707.93C1304.24 1707.93 1302.72 1708.32 1301.39 1709.1C1300.07 1709.89 1299.01 1710.93 1298.22 1712.24C1297.42 1713.55 1297.02 1714.99 1297.02 1716.57C1297.02 1718.14 1297.41 1719.65 1298.2 1721.09C1298.99 1722.4 1300.05 1723.45 1301.37 1724.24C1302.69 1725.03 1304.21 1725.43 1305.92 1725.43L1339.63 1725.49C1348.22 1725.5 1355.36 1727.35 1361.03 1731.03C1366.71 1734.58 1370.93 1739.37 1373.7 1745.41C1376.46 1751.31 1377.84 1757.74 1377.83 1764.68Z"/>
-                </g>
-              </svg>
-            <div class="ab-card-foot">
-              <div class="ab-card-eyebrow">Updated Sep 2026</div>
-              <div class="ab-stack-title">Currently building <a href="#" data-open-case="brew" data-cursor-link="↗ brew. case study" style="text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;color:inherit;">Brew.</a></div>
-              <p>For finding your <strong>third space</strong>, whether you need a <strong>quiet spot to work</strong>, a <strong>photo-worthy caf&eacute;</strong>, or just <strong>great coffee</strong>.</p>
-              <div class="ab-pills">
-                <span>Personalized recommendations</span>
-                <span>Custom mug onboarding</span>
-                <span>Maps &amp; directions</span>
-                <span><em>want to go</em> / <em>been</em> / <em>favorites</em></span>
-                <span>Reviews &amp; profiles</span>
+          <div class="ab-stack-header" style="display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;flex:1;">
+            <div class="ab-card-eyebrow" style="position:absolute;top:24px;right:24px;">Updated Sep 2026</div>
+            <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;padding-top:32px;">
+              <img src="assets/images/brew-mug-icon.svg" alt="brew." style="width:88px;height:88px;opacity:0.95;filter:brightness(0) invert(1);object-fit:contain;object-position:center;">
+              <div style="max-width:440px;">
+                <div class="ab-stack-title" style="margin-bottom:14px;">Currently Building <a href="#" data-open-case="brew" data-cursor-link="↗ brew. case study" style="text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;color:inherit;">Brew.</a></div>
+                <p style="font-size:var(--fs-md);line-height:1.5;opacity:0.9;">For finding your third space—whether you need a quiet spot to work, a photo-worthy café, or just great coffee.</p>
+              </div>
+            </div>
+            <div style="display:flex;flex-direction:column;align-items:center;gap:10px;width:100%;max-width:440px;padding-bottom:24px;">
+              <div class="ab-card-eyebrow">Features</div>
+              <div style="display:flex;flex-wrap:wrap;gap:6px;font-size:var(--fs-xs);opacity:0.85;justify-content:center;">
+                <span style="background:oklch(1 0 0 / 1);color:var(--c-blue);padding:5px 10px;border-radius:11px;font-weight:600;">Personalized recommendations</span>
+                <span style="background:oklch(1 0 0 / 1);color:var(--c-blue);padding:5px 10px;border-radius:11px;font-weight:600;">Custom mug onboarding</span>
+                <span style="background:oklch(1 0 0 / 1);color:var(--c-blue);padding:5px 10px;border-radius:11px;font-weight:600;">Maps & directions</span>
+                <span style="background:oklch(1 0 0 / 1);color:var(--c-blue);padding:5px 10px;border-radius:11px;font-weight:600;"><em>want to go</em> / <em>been</em> / <em>favorites</em></span>
+                <span style="background:oklch(1 0 0 / 1);color:var(--c-blue);padding:5px 10px;border-radius:11px;font-weight:600;">Reviews & profiles</span>
               </div>
             </div>
           </div>
